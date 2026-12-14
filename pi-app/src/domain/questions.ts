@@ -1,3 +1,4 @@
+import strings from '../renderer/strings.json' with { type: 'json' };
 import type { CollectionProgress, Fact, Investigation, Question, Language } from '../shared/types.js';
 import { canonicalFactTopic } from '../shared/fact-contract.js';
 
@@ -46,4 +47,31 @@ export function collectionProgress(investigation: Investigation, facts: readonly
   else if (investigation.status === 'reported' && hasCurrentReport) phase = 'reported';
   else phase = remaining > 0 ? 'basics' : 'ready';
   return { total, completed, known, skipped, remaining, phase };
+}
+
+export const profileFields = {
+  age_range: 'age', usual_schedule: 'schedule', work_pattern: 'work',
+  usual_caffeine: 'coffee', sleep_environment: 'bedroom',
+} as const;
+export function nightQuestions(language: Language): Omit<Question, 'id'>[] {
+  const q = strings[language].questions;
+  return [
+    { topic:'recent_context', scope:'sleep', text:q.beforeSleep, options:q.options.beforeSleep, multi:true },
+    { topic:'remembered_awakenings', scope:'sleep', text:q.awakenings, options:q.options.awakenings },
+    ...Object.entries(profileFields).map(([topic,k]) => ({
+      topic, scope:'profile' as const, text:q[k],
+      ...(k === 'schedule' ? {} : { options:q.options[k] }),
+      ...(k === 'bedroom' ? { multi:true } : {}),
+    })),
+  ];
+}
+export function canAskNight(investigation: Investigation, question: Pick<Question,'scope'|'topic'>) {
+  const answered = investigation.answered ?? [];
+  return answered.length < 3 && !answered.includes(question.scope + ':' + question.topic)
+    && !(question.scope === 'profile' && answered.some(k => k.startsWith('profile:')));
+}
+export function nextNightQuestion(i: Investigation, facts: Fact[]) {
+  if (i.step !== 'questions') return;
+  return nightQuestions(i.language).find(q => canAskNight(i,q)
+    && !facts.some(f => f.scope === q.scope && f.topic === q.topic));
 }

@@ -1,0 +1,50 @@
+@page { size:A4; margin:0 }
+.print-root { width:210mm; height:auto; display:block; background:#fff; color-scheme:light; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+.sheet { height:296.9mm; width:210mm; padding:56px 56px 84px; position:relative; break-after:page; background:white }
+.sheet:last-child { break-after:auto }
+.sheet-body { display:flow-root; overflow-wrap:anywhere }
+.sheet footer { position:absolute; left:56px; right:56px; bottom:36px; display:flex; justify-content:space-between; color:var(--ink-3); font-size:12px }
+.sheet .cover { margin:0; padding:28px 32px }
+.sheet .cover-heading .t-page { font-size:38px; line-height:46px }
+.sheet .cover .stage-chart { max-width:570px; margin:16px auto 0 }
+.sheet .conclusion { margin-top:36px }
+.sheet .conclusion .t-page { font-size:32px; max-width:600px }
+.sheet .conclusion p { font-size:16px; line-height:24px }
+.sheet .findings-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
+.sheet .finding-title { display:block }
+.sheet .finding-title h3 { margin-top:8px; font-size:20px; line-height:26px }
+.sheet .findings p,.sheet .findings .comparison,.sheet .findings .focus { margin-left:0 }
+.sheet .comparison > div { grid-template-columns:1fr auto; gap:4px }
+.sheet .comparison svg { grid-row:2; grid-column:1 / -1 }
+.sheet .section { margin-top:28px }
+.sheet-body > .section:first-child { margin:0; padding-top:0; border-top:0 }
+.sheet .week { --left:84px; --right:190px }
+.sheet .week-line { grid-template-columns:var(--left) minmax(0,1fr) 110px 80px; min-height:40px; font-size:14px }
+.sheet .week-line > span:last-child { text-align:right; font-size:14px }
+.sheet .metrics { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.sheet .body-section .metrics { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.sheet .heart { height:102px; width:100% }
+.print-columns { display:grid; grid-template-columns:1fr 1fr; gap:20px }
+.sheet .rt td,.sheet .rt th { padding:8px 5px 8px 0; font-size:12px; line-height:17px }
+.sheet .rt th { font-weight:500 }
+.sheet .diary tr { break-inside:avoid }
+.sheet .diary:not(.self-reported) td:nth-last-child(-n+2) { width:12%; text-align:left }
+.sheet .diary .rt :is(td,th) { font-size:12px; vertical-align:top }
+.sheet .next .lt-card-title { font-size:18px; line-height:23px }
+.sheet .next .flex + .flex { margin-top:12px }
+.sheet .single,.sheet.single .section { margin-top:16px; padding-top:12px }
+.sheet.single .section h2 { margin-bottom:10px }
+.sheet.single .metrics,.sheet.single .stages { gap:6px 20px }
+.sheet.single .answer-row { min-height:28px; grid-template-columns:120px 1fr }
+.sheet.single .rt td,.sheet.single .rt th { padding:4px 0 }
+.sheet.many .week-line { min-height:18px; font-size:12px }
+.sheet.many .week-line .n-table { font-size:12px }
+.sheet.many .band { height:10px }
+.sheet.many .bands { gap:3px }
+.sheet.many .section { margin-top:16px; padding-top:12px }
+.sheet.many .week-track .ch-tag-text { display:none }
+@media print {
+  html,body,#root { overflow:visible; width:auto; height:auto; background:white }
+  .sheet { break-inside:avoid }
+  .rt thead { display:table-header-group }
+}

@@ -1,42 +1,60 @@
-# SleepClaw Pi desktop
+# SleepClaw 桌面版
 
-第一阶段开发入口。桌面和 CLI 共用领域数据与 Pi 会话执行核心，Skills 全部禁用时仍可完成核心调查。旧工程不参与此目录的构建。
+Windows x64 本地睡眠记录应用。桌面流程依据 [v7.4 交接稿](../docs/redesign-v7/README.md) 实现。v7.4 指交互设计版本，程序版本由 `package.json` 管理。
 
-## 开发、测试与打包
+## 使用
 
-使用 Windows x64、PowerShell 7 和 Node.js 24.13+。
+1. 打开 `out/SleepClaw-win32-x64/sleepclaw.exe`。直接运行时保留同目录的资源和 DLL。安装器在 `out/make/squirrel.windows/x64/SleepClaw-Setup.exe`。
+2. 选醒来感觉，或点笔写自己的话。支持拖入 Apple Health 的 ZIP 或 XML，也可以选「先不用」。在 iPhone 的「健康」中点头像，选择「导出所有健康数据」，将 `export.zip` 传到电脑。
+3. 确认睡眠段。多个来源优先选手表。需要换设备、改时间或选午睡时用「换一段」。设备记录按来源的当地时间显示。没有匹配设备时，手填的时间保留为自述。
+4. 最多补充三道题，其中最多一道个人档案题。可以跳过或直接看结果。打开「依据」后可以修正回答。更新会保留先前版本。
+5. 接受「今晚试试」后，次日打开可回访。在「以前」选一晚或多晚，生成、查看或导出 A4 PDF 与 Markdown。没有连接模型也能使用本地分析与导出。
+6. 在「设置」中管理 AI、档案、来源文件、外观和语言。首次启动跟随系统。可选中文或 English、浅色或墨夜。
+
+## 开发和验证
+
+使用 PowerShell 7、Node.js 24.13 或更新版和 Windows x64。以下命令从 `pi-app/` 执行。
 
 ```powershell
 npm ci
 npm start
+```
+
+```powershell
 npm run typecheck
 npm test
 npm run make
 npm run smoke
+npm run verify:desktop
 ```
 
-Forge 使用 TypeScript＋Webpack。`make` 先生成独立 Node 运行时与生产依赖，再打包 Electron，最后制作 Squirrel 安装器。Windows x64 产物位于：
+- `npm run test:v7` 单独验证新版的数据、路由、界面、Pi 调用与报告。`npm run package` 仅构建可运行目录，`make` 追加 Squirrel 安装器。当前没有配置代码签名。
+- `scripts/fonts.cjs` 在测试、启动和打包前核对五份原版 HarmonyOS Sans 字体及许可的 SHA-256。首次需要从华为获取原包。离线构建可以将 `SLEEPCLAW_FONT_ARCHIVE` 指向原始 ZIP。解压内容和构建产物不提交。
+- `smoke` 从实际可执行文件测试 SQLite、Pi、工具调用和本机模拟服务。`verify:desktop` 在独立目录以合成数据驱动打包后的 Electron，依次检查首次使用、报告、模拟 AI、次日回访、损坏库重置及恢复备份，截屏和报告写到 `output/verification/`。测试使用 127.0.0.1 的 9337 端口，按顺序运行。两者均不需要真实凭据或健康文件。
+- 默认使用 `out/SleepClaw-win32-x64/sleepclaw.exe`，可以用 `SLEEPCLAW_SMOKE_EXECUTABLE` 指定待测路径。实际在线账号授权和干净系统安装需要独立验证。
 
-- `out/SleepClaw-win32-x64/sleepclaw.exe`：可直接运行的应用。
-- `out/make/squirrel.windows/x64/SleepClaw-Setup.exe`：安装器，生成成功后才可分发。
+## 桌面架构
 
-`smoke` 对打包后的可执行文件进行本机协议测试，使用 `.smoke/packaged-*` 的独立数据目录，检查 SQLite、Pi 加载、模型连接、工具调用及报告保存。干净 Windows 安装测试需单独执行。当前包未签名，不能承诺没有 SmartScreen 或杀毒软件提示。
+| 位置 | 职责 |
+| --- | --- |
+| `src/main.ts`、`preload.ts` | 窗口及系统外观、受限 IPC、文件对话框、安全存储、隔离的打印窗口 |
+| `src/worker.ts`、`controller.ts`、`night-flow.ts` | 独立进程、启动恢复、事务取消、对话、失败重试和六秒撤销 |
+| `src/domain/night.ts`、`night-library.ts` | 来源和时间区间、阶段去重、跨夜归属、历史记录、回访 |
+| `src/domain/sleep-report.ts`、`report-store.ts`、`report-format.ts` | 指标、比较、文字校验、版本摘要、持久化和 Markdown |
+| `src/renderer/` | React 单栏流程、双语资源、图表、键盘操作和 A4 版式 |
 
-## 使用流程
+## 模型和本地数据
 
-首次打开可连接模型，也可先在本地使用。新建调查后逐题回答；支持跳过、随时生成简报、改答案及继续未答问题。连接模型后才启用 AI 对话、动态追问和定向查询。
+- 默认不连接模型。可以在「设置」登录 ChatGPT，或使用 OpenAI、Anthropic 及兼容协议的 API Key。授权页未自动跳回时，可以粘贴浏览器最后的完整回调地址。连接测试使用无健康数据的测试工具。远程服务需要 HTTPS，本机回环地址可用 HTTP。
+- 桌面 AI 请求由 Pi 执行。连接后，相关夜晚的结构化记录、回答和必要的对话上下文会交给选定服务。原始 Apple Health 存档留在本机。统计由本地代码计算。报告文字校验不通过时重试一次，再失败保留数字版。
+- 默认数据目录为 `%USERPROFILE%\.sleepclaw-pi`。`SLEEPCLAW_HOME` 可指定独立目录。`credentials.bin` 和 `chatgpt-auth.bin` 使用 Electron safeStorage 加密。SQLite、备份和用户导出的文件可能含敏感内容，按普通本机文件保存。
+- 文件导入逐条读取，失败和取消会回滚事务。重复记录由关联表去重。支持原始 XML 或仅含一份 `export.xml` 的 ZIP。当前上限为 XML 2 GiB、相关记录 100 万条、ZIP 2 万个条目和 1000 倍压缩比。
+- 数据库版本 3 保存夜晚、回答、反馈、对话、计划与报告快照。打开后每天备份一次，只留最近七份。恢复或重新开始时，原库及日志移到 `recovery/`。旧库会在打开时迁移。
+- 删除夜晚会移除其回答、结果、回访和对话。原始导入文件、共享档案、独立报告快照、已导出的文件和备份仍然保留。需要时另行删除相应报告或移除导入记录。编辑或移除来源不会暗中改写已生成报告，重新生成会得到新版本。
 
-导入 Apple Health 原始 XML 或含有唯一 `export.xml` 的 ZIP。导入成功后显示日期、来源和睡眠候选。请选择目标，或手动设置时间范围、来源及整段睡眠／午睡／片段；不自动把最近记录当作用户目标。编辑时间使用电脑当前时区，内部保存 ISO 时间。
+## CLI
 
-报告数字来自计算工具，AI 解读单独显示。已有报告保持其生成时语言，切换语言后新生成报告使用当前语言。修正事实会令旧报告失效，新报告保存新版本。缺失记录保持未知；所有综合分和维度分目前为空，并明确解释评分规则尚未验证。
-
-## 模型与 CLI
-
-桌面支持「ChatGPT 订阅」登录，以及 OpenAI-compatible 与 Anthropic Messages 的 API Key 配置。订阅登录沿用 Pi 1.0 原生 OAuth：点击登录后在浏览器完成授权；未自动回到应用时，将浏览器最后的完整回调地址粘贴到连接面板。登录可以取消，也可退出、重新登录或切换模型。具体可用模型及额度由账户决定。
-
-订阅凭据通过操作系统安全存储加密，单独写入 `chatgpt-auth.bin`；自动刷新也先持久化再继续请求。凭据、回调和授权码不进入聊天、报告或渲染进程状态。安装级设备标识保存在本机设置中，供 Pi 登录使用。退出会删除此应用保存的登录凭据，保留睡眠数据。
-
-连接测试要求服务既能输出文本，也能调用一个无健康数据的测试工具。远程 API 地址要求 HTTPS，本机服务可用 HTTP。成功后才切换模型配置；登录成功但连接测试失败时，可保留登录状态重试。CLI 仍使用下列 API Key 环境变量，无法解密桌面订阅凭据。
+CLI 与桌面共享领域层。避免两个进程同时写同一数据目录。CLI 可以继续使用原有工具和 Pi 会话，桌面不会自动把每晚的结果导出到 `reports/`。
 
 ```powershell
 npm run cli -- --help
@@ -46,37 +64,10 @@ npm run cli -- --resume <investigation-id>
 npm run cli -- --print '整理这次睡眠'
 ```
 
-CLI 使用环境变量 `SLEEPCLAW_API_KEY`，或对应协议的 `OPENAI_API_KEY`／`ANTHROPIC_API_KEY`；不在命令行参数中传密钥。通过 `--configure --provider openai --model <id> --base-url <url>` 测试并保存模型元数据。桌面安全存储的密钥不会由 CLI 解密。开发 CLI 需要 Node；Windows 桌面运行时自带 Node。
+CLI 使用环境变量 `SLEEPCLAW_API_KEY`，或对应协议的 `OPENAI_API_KEY`／`ANTHROPIC_API_KEY`。不在命令行参数中传密钥。通过 `--configure --provider openai --model <id> --base-url <url>` 测试并保存模型元数据。桌面安全存储的密钥不会由 CLI 解密。开发 CLI 需要 Node。Windows 桌面运行时自带 Node。
 
-交互命令：`/new`、`/skip`、`/report`、`/ask <问题>`、`/exit`。CLI 与桌面不要同时写同一 Home；分别使用 `--home`／`SLEEPCLAW_HOME` 可创建独立实例。
+交互命令：`/new`、`/skip`、`/report`、`/ask <问题>`、`/exit`。CLI 与桌面不要同时写同一 Home。分别使用 `--home`／`SLEEPCLAW_HOME` 可创建独立实例。
 
-## 保存与删除
+## 构建边界
 
-默认目录：`%USERPROFILE%\.sleepclaw-pi`；可用 `SLEEPCLAW_HOME` 指定独立目录。
-
-- SQLite 保存个人档案、本次事实、导入记录、报告与反馈。
-- Pi 原生会话保存聊天和工具调用；这些内容也可能包含健康信息。
-- `reports/` 保存 JSON 和 Markdown；桌面固定模板渲染结构化报告。
-- 桌面 `credentials.bin` 使用 Electron safeStorage 保护密钥。健康数据按产品决定不强制加密。
-
-删除调查会删除其答案、报告、反馈和会话，保留共享导入及个人档案。导入、事实或档案可单独删除；关联报告同步清理，旧会话被清除以免再次引用已删除内容。更正与删除语义不同：更正保留失效版本，删除移除关联输出。逻辑删除不等同于磁盘取证级擦除，也不会删除用户原文件、外部备份或模型服务已收到的数据。
-
-## Skills
-
-默认不加载全局扩展、项目上下文或 Skills。可在 Home 的 `skills.json` 明确选择受信的 Pi Skill 路径：
-
-```json
-{ "paths": ["C:/path/to/my-skill"] }
-```
-
-沿用 Pi Skill 语义与 `/skill:NAME`。Skills 为可选的分析方法；领域工具始终可用。当前不提供扩展商店，也不自动启用任意 JavaScript 扩展。受信配置不等同于操作系统沙箱。
-
-## 资源和限制
-
-`node_modules/` 为开发依赖，`runtime/` 为生成的生产运行时，`runtime-bundle/` 保存其 ASAR 归档，`.webpack/` 和 `out/` 为构建输出；只有 Windows x64 产物。运行时裁剪只作用于生成目录中其他平台的 esbuild 副本。开发与生产运行时分别用 `package-lock.json`／`runtime-lock.json` 锁定依赖，通过 `npm ci` 安装；不运行 Rust、旧 Python 或旧前端构建。
-
-将生产依赖合并成 ASAR 可减少 Squirrel 对大量小文件的重复写入。原生可执行文件保持 unpacked，Pi 的 JavaScript、资源及许可证内容仍完整保存。`smoke` 检查资源文件数量，防止退回数万个散文件的打包方式。
-
-导入流式处理、可取消，失败事务回滚。当前保护上限为 XML 2 GiB、相关记录 100 万条、ZIP 2 万条目及压缩比 1000。候选睡眠按 90 分钟间隔分组，只提供候选，用户可手动修正；这不构成生理分期判断。
-
-本期未实现 EEG／SleepGPT、临床、自动同步、其他设备适配、长期基线、复杂报告管理器或自动更新。实际测试结果、包大小和尚未完成的发布验证详见 [验证记录](../docs/product/phase-1-validation.md)。
+`node_modules/` 是开发依赖，`runtime/` 和 `runtime-bundle/` 是生成的生产运行时，`.webpack/` 和 `out/` 是构建输出。这些目录都不应提交。依赖由 `package-lock.json` 和 `runtime-lock.json` 锁定。独立运行目录需要保留 `resources/` 下的程序、运行时、图标和许可文件，详细信息见 [开源致谢](NOTICE.md)。

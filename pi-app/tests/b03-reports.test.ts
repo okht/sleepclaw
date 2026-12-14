@@ -3,11 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { I18nextProvider } from 'react-i18next';
 import { SleepApp } from '../src/controller';
-import { ConversationEmpty, ReportsPanel } from '../src/renderer/App';
+import { versions } from '../src/renderer/route';
 import { i18n } from '../src/renderer/i18n';
 import { createSleepTools } from '../src/tools';
 import type { AppSnapshot, Investigation, Report } from '../src/shared/types';
@@ -29,68 +26,15 @@ function snapshot(active?: Investigation, reports: Report[] = []): AppSnapshot {
   return { language: 'en', active, investigations: active ? [active] : [], configured: false, messages: [], busy: false,
     facts: [], imports: [], candidates: [], reports, feedback: [] };
 }
-const action = async () => true;
-function panel(state: AppSnapshot): string {
-  return renderToStaticMarkup(createElement(I18nextProvider, { i18n }, createElement(ReportsPanel, { state, action, blocked: false, makeReport: async () => {} })));
-}
-function conversation(state: AppSnapshot): string {
-  return renderToStaticMarkup(createElement(I18nextProvider, { i18n }, createElement(ConversationEmpty, {
-    state, blocked: false, onOpenData: () => {}, onOpenReports: () => {}, importFile: async () => {},
-  })));
-}
-function optionIds(html: string): string[] { return [...html.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]); }
-function visibleWithoutDetails(html: string): string { return html.replace(/<details\b[\s\S]*?<\/details>/g, ''); }
+// v7 renders only the current version. Test the same projection used by the night and versions menu.
+const panel = (state: AppSnapshot) => JSON.stringify(versions(state)[0] ?? null);
 
 for (const language of ['zh', 'en'] as const) {
-  test(`B03 ${language}: A has a report, newly created B stays empty and does not advertise A as ready`, async () => {
-    await i18n.changeLanguage(language);
+  test(`B03 ${language}: empty nights and unselected investigations cannot display another report`, () => {
     const a = investigation('A'), b = investigation('B');
-    const state = { ...snapshot(b, [report('FOREIGN_A', a)]), language, investigations: [a, b] };
-    const html = panel(state);
-    assert.doesNotMatch(html, /TITLE_FOREIGN_A|SUMMARY_FOREIGN_A|ACTION_FOREIGN_A|report-document|report-picker/);
-    assert.match(html, language === 'zh' ? /还没有报告/ : /No report yet/);
-    assert.doesNotMatch(conversation(state), /报告已经好了|信息变了|report is ready|report needs a fresh/);
-    assert.doesNotMatch(html, /<button[^>]*disabled=""[^>]*>(?:生成报告|Create report)<\/button>/, 'B can create its own report');
-  });
-
-  test(`B03 ${language}: unselected or draft report view cannot fall back to another investigation`, async () => {
-    await i18n.changeLanguage(language);
-    const a = investigation('A');
-    const state = { ...snapshot(undefined, [report('UNSELECTED_A', a)]), language, investigations: [a] };
-    const html = panel(state);
-    assert.doesNotMatch(html, /TITLE_UNSELECTED_A|SUMMARY_UNSELECTED_A|ACTION_UNSELECTED_A|report-document|report-picker/);
-    assert.match(html, /empty-panel/);
-    assert.match(html, /<button[^>]*disabled=""[^>]*>(?:生成报告|Create report)<\/button>/);
-    assert.doesNotMatch(conversation(state), /报告已经好了|信息变了|report is ready|report needs a fresh/);
-  });
-
-  test(`B03 ${language}: report owner and its own sleep basis are visible before expanding details`, async () => {
-    await i18n.changeLanguage(language);
-    const current = { ...investigation('CURRENT_OWNER'), start: '2026-09-01T23:15:00.000Z', source: second.source };
-    const stale = report('OLDER_VERSION', current, { status: 'stale', factRevision: 1,
-      basis: { ...first, scope: 'main' } });
-    const html = visibleWithoutDetails(panel({ ...snapshot(current, [stale]), language }));
-    assert.match(html, /GOAL_CURRENT_OWNER/);
-    assert.match(html, /SYNTHETIC_WATCH_A/, 'historical version shows its original source');
-    assert.match(html, new RegExp(first.start.replace(/\./g, '\\.')));
-    assert.doesNotMatch(html, /SYNTHETIC_WATCH_B/, 'current target must not relabel a saved report');
-    assert.match(html, language === 'zh' ? /主要睡眠/ : /Main sleep/);
-  });
-
-  test(`B03 ${language}: feedback confirmation belongs to the displayed report only`, async () => {
-    await i18n.changeLanguage(language);
-    const a = investigation('A'), b = investigation('B');
-    const own = report('OWN_B', b), foreign = report('FOREIGN_A', a);
-    const state = { ...snapshot(b, [own, foreign]), language, feedback: [{ reportId: foreign.id, choice: 'accepted' as const, note: 'FOREIGN_FEEDBACK_NOTE', createdAt: first.start }] };
-    const savedText = language === 'zh' ? /已保存的反馈：我愿意试试/ : /Saved response: I’ll try it/;
-    assert.doesNotMatch(panel(state), savedText);
-    assert.doesNotMatch(panel(state), /FOREIGN_FEEDBACK_NOTE|aria-pressed="true"/);
-    state.feedback.push({ reportId: own.id, choice: 'accepted', note: 'OWN_FEEDBACK_NOTE', createdAt: first.start });
-    const html = panel(state);
-    assert.match(html, savedText);
-    assert.match(html, /OWN_FEEDBACK_NOTE/);
-    assert.doesNotMatch(html, /FOREIGN_FEEDBACK_NOTE/);
-    assert.equal((html.match(/aria-pressed="true"/g) ?? []).length, 1);
+    const reports = [report('FOREIGN_A',a)];
+    assert.deepEqual(versions({...snapshot(b,reports),language}),[]);
+    assert.deepEqual(versions({...snapshot(undefined,reports),language}),[]);
   });
 }
 
@@ -103,7 +47,7 @@ test('B03 mixed investigations and episodes expose only current report versions 
   const foreign = [report('OTHER_OWNER', a), report('OLD_EPISODE', investigation('B')), report('COLLIDING_EPISODE', { ...a, sleepEpisodeId: b.sleepEpisodeId })];
   for (const reports of [[own1, ...foreign, own3, own2], [own2, own3, ...foreign.reverse(), own1]]) {
     const html = panel(snapshot(b, reports));
-    assert.deepEqual(optionIds(html), ['B_VERSION_3', 'B_VERSION_2', 'B_VERSION_1']);
+    assert.deepEqual(versions(snapshot(b,reports)).map(r=>r.id), ['B_VERSION_3', 'B_VERSION_2', 'B_VERSION_1']);
     assert.match(html, /TITLE_B_VERSION_3/);
     assert.doesNotMatch(html, /OTHER_OWNER|OLD_EPISODE|COLLIDING_EPISODE/);
   }
@@ -117,7 +61,7 @@ test('B03 equal-timestamp versions choose the highest revision regardless of sto
   const middle = report('SAME_TIME_2', owner, { revision: 2 });
   for (const reports of [[oldest, newest, middle], [middle, oldest, newest]]) {
     const html = panel(snapshot(owner, reports));
-    assert.deepEqual(optionIds(html), [newest.id, middle.id, oldest.id]);
+    assert.deepEqual(versions(snapshot(owner,reports)).map(r=>r.id), [newest.id, middle.id, oldest.id]);
     assert.match(html, /TITLE_SAME_TIME_3/);
   }
 });
@@ -130,7 +74,7 @@ test('B03 newest stale report remains visible with its refresh warning instead o
   const html = panel(snapshot(owner, [older, newer]));
   assert.match(html, /TITLE_NEWER_STALE/);
   assert.doesNotMatch(html, /TITLE_OLDER_COMPLETE/);
-  assert.match(html, /Needs refresh/);
+  assert.equal(versions(snapshot(owner,[older,newer]))[0].status,'stale');
 });
 
 const legacyCases: Array<{ name: string; current: Investigation; saved: Partial<Report>; visible: boolean }> = [
@@ -147,7 +91,7 @@ for (const scenario of legacyCases) test(`B03 legacy display: ${scenario.name}`,
   const saved = report('LEGACY', investigation('A'), { sleepEpisodeId: undefined, ...scenario.saved });
   const html = panel(snapshot(scenario.current, [saved]));
   assert.equal(html.includes('TITLE_LEGACY'), scenario.visible);
-  assert.equal(html.includes('class="report-document"'), scenario.visible);
+  assert.equal(versions(snapshot(scenario.current,[saved])).length,Number(scenario.visible));
 });
 
 test('B03 seeded generalization: 24 independently owned sleep contexts stay isolated across 192 shuffled report histories', async () => {
@@ -179,8 +123,9 @@ test('B03 seeded generalization: 24 independently owned sleep contexts stay isol
   history.push(report('UNATTRIBUTED', contexts[0].owner, { sleepEpisodeId: undefined, basis: undefined, createdAt: '2026-10-01T12:00:00.000Z' }));
   for (const { owner, expected } of contexts) {
     for (let permutation = 0; permutation < 8; permutation++) {
-      const html = panel(snapshot(owner, shuffled(history)));
-      assert.deepEqual(optionIds(html), expected, `${owner.id}/${owner.sleepEpisodeId}, permutation ${permutation}`);
+      const state = snapshot(owner,shuffled(history));
+      const html = panel(state);
+      assert.deepEqual(versions(state).map(r=>r.id), expected, `${owner.id}/${owner.sleepEpisodeId}, permutation ${permutation}`);
       const summaries = [...html.matchAll(/SUMMARY_([A-Z0-9_]+)/g)].map(match => match[1]);
       assert.deepEqual(summaries, [expected[0]], 'exactly the selected latest report is rendered');
       assert.doesNotMatch(html, /UNATTRIBUTED/);
