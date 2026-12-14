@@ -27,3 +27,7 @@ EEG／SleepGPT、临床／研究工作流、Evidence 发布系统、自动同步
 ## 与旧方案的关系
 
 本路线与 phase-1.md 覆盖旧版 Grok／ClawCode 底座、仅后端优先、强制加密、EEG 首发和临床首发的安排。沿用已确认的 Logo 与设计基础。项目停用 Superpowers、grill-powers、Kami 和 i-have-adhd。
+
+## 界面重做 v7.4（2026-12-14 确认）
+
+桌面应用的全部界面、流程和文案按 [redesign-v7](../redesign-v7/README.md) 重做。其中的睡眠报告（选几晚，AI 写一份报告，能导出 PDF 和 Markdown）把第二阶段的阶段复盘和行动效果提前到这一版；报告只是「以前」里的一个列表，不属于暂缓的复杂报告管理器。界面不再显示分数，上面的产品约定不变。
