@@ -1,0 +1,118 @@
+/* SleepClaw v7.4 tokens: 月白 / 墨夜 colors, 浅色交易设计系统 typography. Generated from the design mockups. */
+/* Fonts: bundle the original HarmonyOS Sans files; see 06-design-system.md. Paths below are placeholders. */
+@font-face { font-family: 'HarmonyOS Sans'; src: url('./fonts/HarmonyOS_Sans_Regular.ttf') format('truetype'); font-weight: 400; font-display: block; unicode-range: U+0020-007E, U+2014, U+2192; }
+@font-face { font-family: 'HarmonyOS Sans'; src: url('./fonts/HarmonyOS_Sans_Medium.ttf') format('truetype'); font-weight: 500; font-display: block; unicode-range: U+0020-007E, U+2014, U+2192; }
+@font-face { font-family: 'HarmonyOS Sans'; src: url('./fonts/HarmonyOS_Sans_Bold.ttf') format('truetype'); font-weight: 700; font-display: block; unicode-range: U+0020-007E, U+2014, U+2192; }
+@font-face { font-family: 'HarmonyOS Sans SC'; src: url('./fonts/HarmonyOS_Sans_SC_Medium.ttf') format('truetype'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'HarmonyOS Sans SC'; src: url('./fonts/HarmonyOS_Sans_SC_Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+
+:root, [data-theme="light"] {
+  --paper: #f6f5f2;
+  --surface: #ffffff;
+  --sunken: #eeede9;
+  --line: #e4e2dc;
+  --line-control: #8a8881;
+  --ink: #18181b;
+  --ink-2: #46464b;
+  --ink-3: #69696e;
+  --owl: #df4a44;
+  --action: #18181b;
+  --action-hover: #34343a;
+  --on-action: #ffffff;
+  --action-tint: #efeeea;
+  --claw: #3f5283;
+  --claw-tint: #ebeef5;
+  --stage-awake: #a86b3f;
+  --stage-rem: #7e8db6;
+  --stage-core: #4b5d87;
+  --stage-deep: #1e2841;
+  --stage-connector: #cfccc4;
+  --stale-bg: #f2ebdd;
+  --stale-fg: #7a5414;
+  --danger: #b3261e;
+  --delta-up: #c2362c;
+  --delta-down: #2d7a4e;
+  --shadow-pop: 0 24px 60px -28px rgba(24,24,27,0.28), 0 0 0 1px rgba(24,24,27,0.06);
+}
+[data-theme="dark"] {
+  --paper: #0f1013;
+  --surface: #17181c;
+  --sunken: #0b0c0e;
+  --line: #26272d;
+  --line-control: #72737b;
+  --ink: #edece8;
+  --ink-2: #b6b5b0;
+  --ink-3: #8f8e89;
+  --owl: #df4a44;
+  --action: #edece8;
+  --action-hover: #ffffff;
+  --on-action: #0f1013;
+  --action-tint: #1c1d22;
+  --claw: #a3b2dc;
+  --claw-tint: #1a1f2c;
+  --stage-awake: #e2a678;
+  --stage-rem: #c3cce6;
+  --stage-core: #8d9dc9;
+  --stage-deep: #5e70a5;
+  --stage-connector: #3a3b42;
+  --stale-bg: #2a2416;
+  --stale-fg: #e6c27a;
+  --danger: #ff8a7a;
+  --delta-up: #ff7a6b;
+  --delta-down: #5fcb8e;
+  --shadow-pop: 0 24px 60px -24px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.06);
+}
+:root {
+  --sans: 'HarmonyOS Sans', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --num: var(--sans);
+  --cover-bg: linear-gradient(180deg, #1b1f2d 0%, #0f1013 100%);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-full: 999px;
+  --titlebar-height: 40px; --content-width: 424px; --content-max: 560px;
+}
+.app { font-family: var(--sans); font-size: 14px; line-height: 21px; font-weight: 400; color: var(--ink); background: var(--paper);
+  font-synthesis: none; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; box-sizing: border-box; }
+.app *{box-sizing:border-box}
+.app :where(button,input,select,textarea){font:inherit;color:inherit}
+a{color:var(--ink)}a:hover{color:var(--ink-2)}
+.brand{display:flex;align-items:center;height:40px;text-decoration:none}
+.t-page{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.5px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.lt-card-title{margin:0;font-size:22px;line-height:26px;font-weight:700;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere}
+.t-h3{margin:0;font-size:16px;line-height:20px;font-weight:700;letter-spacing:0}
+.lt-label{font-size:12px;line-height:18px;font-weight:400;letter-spacing:0;color:var(--ink-3)}
+.body{font-size:14px;line-height:21px;font-weight:400}
+.em{font-weight:500}
+.lt-num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.n-hero,.n-readout,.n-amount,.n-metric,.n-table,.n-small{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.n-hero{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.4px}
+.n-readout{font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.2px}
+.n-metric{font-size:16px;line-height:20px;font-weight:500;letter-spacing:.2px}
+.n-table{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.2px}
+.n-small{font-size:12px;line-height:18px;font-weight:500;letter-spacing:.2px}
+.lt-unit{margin-left:4px;font-size:12px;line-height:16px;font-weight:400;letter-spacing:0;color:var(--ink-3);white-space:nowrap}
+.n-hero .lt-unit{font-size:14px;line-height:20px}
+.n-metric .lt-unit,.n-table .lt-unit,.n-small .lt-unit{font-size:10px;line-height:12px}
+.lt-miss{color:var(--ink-3);font-weight:400}
+.ch-axis{font-family:var(--num);font-size:9px;line-height:12px;font-weight:400;letter-spacing:.2px;color:var(--ink-3);white-space:nowrap}
+.ch-tag-text{font-family:var(--num);font-size:10px;line-height:16px;font-weight:500;letter-spacing:.2px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-control);background:var(--surface);color:var(--ink);font-size:14px;line-height:16px;font-weight:400;text-decoration:none;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--on-action);border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--on-action);border-color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;background:var(--action);color:var(--on-action);font-size:14px;line-height:16px;font-weight:400;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--action-hover);color:var(--on-action)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--line-control);font-size:14px;line-height:16px;font-weight:400;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tx{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:16px;font-weight:400;color:var(--ink-2);text-decoration:none;background:none;border:0;padding:14px 2px;cursor:pointer;white-space:nowrap}
+.tx:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ib{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:none;color:var(--ink-2);cursor:pointer;padding:0;text-decoration:none}
+.ib:hover{background:var(--sunken);color:var(--ink)}
+.ib.on{background:var(--sunken);color:var(--ink)}
+.ibp{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:var(--action);color:var(--on-action);cursor:pointer;padding:0;text-decoration:none}
+.ibp:hover{background:var(--action-hover);color:var(--on-action)}
+.field{width:100%;height:44px;border-radius:10px;border:1px solid var(--line-control);background:var(--surface);padding:0 14px;font-size:14px;line-height:20px;font-weight:400;color:var(--ink)}
+.field::placeholder{color:var(--ink-3)}
+.seg{display:inline-flex;border:1px solid var(--line-control);border-radius:999px;padding:3px;gap:2px}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:44px;padding:0 14px;border-radius:999px;border:0;background:none;font-size:14px;line-height:16px;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--on-action);font-weight:400}
+.you{color:var(--claw)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mi{display:flex;align-items:center;justify-content:space-between;width:100%;height:40px;padding:0 12px;border-radius:8px;border:0;background:none;font-size:14px;line-height:21px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}
+.mi:hover{background:var(--sunken);color:var(--ink)}

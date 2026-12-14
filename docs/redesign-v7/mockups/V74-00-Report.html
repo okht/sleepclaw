@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>睡眠报告：内容、样式和排版</title>
+<style>
+@font-face{font-family:OKXHarmony;src:url("fonts/HarmonyOS_Sans_Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+2014,U+2192}
+@font-face{font-family:OKXHarmony;src:url("fonts/HarmonyOS_Sans_Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+2014,U+2192}
+@font-face{font-family:OKXHarmony;src:url("fonts/HarmonyOS_Sans_Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+2014,U+2192}
+@font-face{font-family:"HarmonyOS Sans SC";src:url("fonts/HarmonyOS_Sans_SC_Medium.ttf") format("truetype");font-weight:100 500;font-style:normal;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url("fonts/HarmonyOS_Sans_SC_Bold.ttf") format("truetype");font-weight:600 900;font-style:normal;font-display:swap}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:OKXHarmony;src:url("fonts/HarmonyOS_Sans_Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+2014,U+2192}
+@font-face{font-family:OKXHarmony;src:url("fonts/HarmonyOS_Sans_Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+2014,U+2192}
+@font-face{font-family:OKXHarmony;src:url("fonts/HarmonyOS_Sans_Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block;unicode-range:U+0020-007E,U+2014,U+2192}
+@font-face{font-family:"HarmonyOS Sans SC";src:url("fonts/HarmonyOS_Sans_SC_Medium.ttf") format("truetype");font-weight:100 500;font-style:normal;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url("fonts/HarmonyOS_Sans_SC_Bold.ttf") format("truetype");font-weight:600 900;font-style:normal;font-display:swap}
+body{margin:0}
+.app{--paper:#f6f5f2;--surface:#ffffff;--sunken:#eeede9;--line:#e4e2dc;--lc:#8a8881;--ink:#18181b;--ink2:#46464b;--ink3:#69696e;--owl:#df4a44;--action:#18181b;--actionh:#34343a;--on:#ffffff;--tint:#efeeea;--claw:#3f5283;--clawt:#ebeef5;--danger:#b3261e;
+--sans:OKXHarmony,"HarmonyOS Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;--num:OKXHarmony,"HarmonyOS Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+font-family:var(--sans);font-size:14px;line-height:21px;font-weight:400;color:var(--ink);background:var(--paper);
+font-synthesis:none;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;box-sizing:border-box}
+.app *{box-sizing:border-box}
+.app :where(button,input,select,textarea){font:inherit;color:inherit}
+a{color:var(--ink)}a:hover{color:var(--ink2)}
+.brand{display:flex;align-items:center;height:40px;text-decoration:none}
+.t-page{margin:0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.5px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.lt-card-title{margin:0;font-size:22px;line-height:26px;font-weight:700;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere}
+.t-h3{margin:0;font-size:16px;line-height:20px;font-weight:700;letter-spacing:0}
+.lt-label{font-size:12px;line-height:18px;font-weight:400;letter-spacing:0;color:var(--ink3)}
+.body{font-size:14px;line-height:21px;font-weight:400}
+.em{font-weight:500}
+.lt-num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.n-hero,.n-readout,.n-amount,.n-metric,.n-table,.n-small{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.n-hero{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.4px}
+.n-readout{font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.2px}
+.n-metric{font-size:16px;line-height:20px;font-weight:500;letter-spacing:.2px}
+.n-table{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.2px}
+.n-small{font-size:12px;line-height:18px;font-weight:500;letter-spacing:.2px}
+.lt-unit{margin-left:4px;font-size:12px;line-height:16px;font-weight:400;letter-spacing:0;color:var(--ink3);white-space:nowrap}
+.n-hero .lt-unit{font-size:14px;line-height:20px}
+.n-metric .lt-unit,.n-table .lt-unit,.n-small .lt-unit{font-size:10px;line-height:12px}
+.lt-miss{color:var(--ink3);font-weight:400}
+.ch-axis{font-family:var(--num);font-size:9px;line-height:12px;font-weight:400;letter-spacing:.2px;color:var(--ink3);white-space:nowrap}
+.ch-tag-text{font-family:var(--num);font-size:10px;line-height:16px;font-weight:500;letter-spacing:.2px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--lc);background:var(--surface);color:var(--ink);font-size:14px;line-height:16px;font-weight:400;text-decoration:none;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;background:var(--action);color:var(--on);font-size:14px;line-height:16px;font-weight:400;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--actionh);color:var(--on)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--lc);font-size:14px;line-height:16px;font-weight:400;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tx{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:16px;font-weight:400;color:var(--ink2);text-decoration:none;background:none;border:0;padding:14px 2px;cursor:pointer;white-space:nowrap}
+.tx:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ib{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:none;color:var(--ink2);cursor:pointer;padding:0;text-decoration:none}
+.ib:hover{background:var(--sunken);color:var(--ink)}
+.ib.on{background:var(--sunken);color:var(--ink)}
+.ibp{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:var(--action);color:var(--on);cursor:pointer;padding:0;text-decoration:none}
+.ibp:hover{background:var(--actionh);color:var(--on)}
+.field{width:100%;height:44px;border-radius:10px;border:1px solid var(--lc);background:var(--surface);padding:0 14px;font-size:14px;line-height:20px;font-weight:400;color:var(--ink)}
+.field::placeholder{color:var(--ink3)}
+.seg{display:inline-flex;border:1px solid var(--lc);border-radius:999px;padding:3px;gap:2px}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:44px;padding:0 14px;border-radius:999px;border:0;background:none;font-size:14px;line-height:16px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--on);font-weight:400}
+.you{color:var(--claw)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mi{display:flex;align-items:center;justify-content:space-between;width:100%;height:40px;padding:0 12px;border-radius:8px;border:0;background:none;font-size:14px;line-height:21px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}
+.mi:hover{background:var(--sunken);color:var(--ink)}
+</style>
+</helmet>
+<div class="app" style="width:1760px;height:1620px;position:relative"><style>
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:21px}
+.t th{font-size:12px;line-height:18px;font-weight:400;color:var(--ink3);text-align:left;padding:8px 12px;border-bottom:1px solid var(--ink)}
+.t td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.t .k{font-weight:500}
+.t .m{color:var(--ink2)}
+</style><div style="position:absolute;left:64px;top:64px;width:1632px"><div class="lt-label">v7.4</div><h1 class="t-page" style="margin-top:8px">睡眠报告：内容、样式和排版</h1><p class="body" style="margin:16px 0 0;color:var(--ink2);max-width:1100px">在「以前」里选几晚，AI 根据这几晚写一份报告。app 里一列往下读，也能导出成 A4 的 PDF 或 Markdown。封面是这几晚的睡眠按时间排成的条纹，每份报告的封面都不一样。</p><section aria-label="怎么出" style="margin-top:40px"><h2 class="t-h3">怎么出</h2><div style="display:flex;gap:10px;align-items:stretch;margin-top:16px"><div style="flex:1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><div class="t-h3">以前</div><p class="body" style="margin:6px 0 0;color:var(--ink2)">右上角点 <span style="display:inline-flex;vertical-align:-4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d='M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z'/><path d='M14 3.5V8h4.5'/><path d='M9 17v-2.5M12 17v-5M15 17v-3.5'/></svg></span>；「这一晚」菜单里点「出报告」会先勾上这一晚</p></div><span style="display:flex;align-items:center;color:var(--ink3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d='M5 12h14M13.5 6.5L19 12l-5.5 5.5'/></svg></span><div style="flex:1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><div class="t-h3">选几晚</div><p class="body" style="margin:6px 0 0;color:var(--ink2)">一键选最近 7 晚、30 晚、这个月，也能一晚一晚勾</p></div><span style="display:flex;align-items:center;color:var(--ink3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d='M5 12h14M13.5 6.5L19 12l-5.5 5.5'/></svg></span><div style="flex:1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><div class="t-h3">✦ 出报告</div><p class="body" style="margin:6px 0 0;color:var(--ink2)">没连 AI 时直接出数字版，上面一行能去连 AI</p></div><span style="display:flex;align-items:center;color:var(--ink3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d='M5 12h14M13.5 6.5L19 12l-5.5 5.5'/></svg></span><div style="flex:1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><div class="t-h3">写报告中</div><p class="body" style="margin:6px 0 0;color:var(--ink2)">一晚一晚看，封面的条纹一条一条画出来；随时能取消</p></div><span style="display:flex;align-items:center;color:var(--ink3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d='M5 12h14M13.5 6.5L19 12l-5.5 5.5'/></svg></span><div style="flex:1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><div class="t-h3">报告</div><p class="body" style="margin:6px 0 0;color:var(--ink2)">一列往下读；写好的存在「以前」最上面</p></div><span style="display:flex;align-items:center;color:var(--ink3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d='M5 12h14M13.5 6.5L19 12l-5.5 5.5'/></svg></span><div style="flex:1;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)"><div class="t-h3">导出</div><p class="body" style="margin:6px 0 0;color:var(--ink2)">保存窗口里选 PDF 或 Markdown，存好以后底部能直接打开</p></div></div></section><div style="display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:64px"><div><section aria-label="报告里有什么" style="margin-top:40px"><h2 class="t-h3">报告里有什么</h2><table class="t" style="margin-top:12px"><thead><tr><th scope="col" style="width:14%">部分</th><th scope="col" style="width:50%">写什么</th><th scope="col" style="width:16%">谁写的</th><th scope="col" style="width:20%">什么时候有</th></tr></thead><tbody><tr><td class="k">封面</td><td>几晚的睡眠按时间排成条纹，一晚一行；只选一晚时是这一晚的睡眠图</td><td class="m">记录</td><td class="m">总有</td></tr><tr><td class="k">结论</td><td>一句话，最重要的发现</td><td class="m">✦ AI</td><td class="m">连了 AI</td></tr><tr><td class="k">三件事</td><td>三个发现，每个写出依据的数字，能画的配一个小图</td><td class="m">✦ AI</td><td class="m">连了 AI</td></tr><tr><td class="k">这几晚</td><td>每晚的作息条，平均上床和平均起床两条虚线</td><td class="m">记录</td><td class="m">2 晚以上</td></tr><tr><td class="k">平均下来</td><td>睡着、深睡、上床、起床、醒着、入睡用了，和前一段比</td><td class="m">记录</td><td class="m">前一段有记录才比</td></tr><tr><td class="k">醒来感觉</td><td>睡了多久和醒来感觉放在一张图里</td><td class="m">记录和你说的</td><td class="m">3 晚以上</td></tr><tr><td class="k">试过的建议</td><td>哪晚试的，第二天怎么样，回访说有没有用</td><td class="m">你说的</td><td class="m">试过才有</td></tr><tr><td class="k">接下来</td><td>最多 3 条，每条都能放进今晚试试</td><td class="m">✦ AI</td><td class="m">连了 AI</td></tr><tr><td class="k">每晚明细</td><td>一晚一行</td><td class="m">记录和你说的</td><td class="m">总有</td></tr><tr><td class="k">记录</td><td>来源、缺口、和哪一段比、谁写的、几点写的</td><td class="m"></td><td class="m">总有</td></tr></tbody></table></section><section aria-label="只选一晚时" style="margin-top:40px"><h2 class="t-h3">只选一晚时</h2><ul class="body" style="margin:12px 0 0;padding:0 0 0 18px;color:var(--ink2);display:flex;flex-direction:column;gap:6px"><li>封面换成这一晚的睡眠图。</li><li>三件事只讲这一晚。</li><li>多出作息、阶段、身体（心率曲线）、和平时比（前 7 晚）、你说的（能改）。</li><li>没有这几晚、醒来感觉和每晚明细。</li></ul></section><section aria-label="排版：app 和 A4" style="margin-top:40px"><h2 class="t-h3">排版：app 和 A4</h2><table class="t" style="margin-top:12px"><thead><tr><th scope="col" style="width:30%"></th><th scope="col" style="width:35%">app 里</th><th scope="col" style="width:35%">A4 PDF</th></tr></thead><tbody><tr><td class="k">宽度</td><td>一列 424</td><td>682，左右各留 56</td></tr><tr><td class="k">封面</td><td>行高 12</td><td>行高 16</td></tr><tr><td class="k">三件事</td><td>一个接一个</td><td>三栏并排</td></tr><tr><td class="k">醒来感觉、试过的建议</td><td>上下</td><td>左右两栏</td></tr><tr><td class="k">每晚明细</td><td>6 列</td><td>12 列，所有数字都在</td></tr><tr><td class="k">长度</td><td>一直往下读</td><td>3 页，页脚写报告名和页码</td></tr><tr><td class="k">能做的</td><td>改你说的、把建议放进今晚试试、底下追问</td><td>只能看</td></tr></tbody></table></section></div><div><section aria-label="样式" style="margin-top:40px"><h2 class="t-h3">样式</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:12px"><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:linear-gradient(180deg,#1b1f2d 0%,#0f1013 100%);flex:none"></span><span class="body">封面：墨夜渐变</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#f6f5f2;border:1px solid var(--line);flex:none"></span><span class="body">正文：月白底，墨色字</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#1e2841;flex:none"></span><span class="body">深睡、核心、REM：同一组蓝灰</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#a86b3f;flex:none"></span><span class="body">醒着：铜色</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#3f5283;flex:none"></span><span class="body">蓝字：你说的</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#c2362c;flex:none"></span><span class="body">▲ 红涨，总带三角</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#2d7a4e;flex:none"></span><span class="body">▼ 绿跌，总带三角</span></div><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:24px;border-radius:6px;background:#df4a44;flex:none"></span><span class="body">猫头鹰红：只在标志上</span></div></div><p class="body" style="margin:16px 0 0;color:var(--ink2)">字：结论 t-page 32/40；三件事和接下来 lt-card-title 22/26；区块 t-h3 16/20；正文 14/21；数字 n-metric 16/20、n-table 14/20、n-small 12/18；图 ch-axis 9/12、ch-tag-text 10/16。</p></section><section aria-label="AI 写报告的规则" style="margin-top:40px"><h2 class="t-h3">AI 写报告的规则</h2><ol class="body" style="margin:12px 0 0;padding:0 0 0 20px;color:var(--ink2);display:flex;flex-direction:column;gap:6px"><li>每句话都要能在这几晚的数据里找到依据；数字照抄记录，不估算。</li><li>少于 3 晚不写规律；一个原因至少出现 2 晚，才说它有影响。</li><li>不打分，不评级，不和别人比，只和自己的前一段比。</li><li>不写免责，不写「仅供参考」。</li><li>没有数据的部分整块不出现，不写「暂无」。</li><li>你说的原话用蓝字，不改写。</li><li>建议最多 3 条，具体到今晚就能做。</li></ol></section><section aria-label="导出的 Markdown" style="margin-top:40px"><h2 class="t-h3">导出的 Markdown</h2><pre style="margin:12px 0 0;padding:20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-family:var(--num);font-size:12px;line-height:20px;color:var(--ink2);white-space:pre-wrap"># 睡眠报告：12月7日 – 12月13日（7 晚）
+
+早睡的晚上，你睡得更久，醒来也更精神。✦
+
+## 三件事 ✦
+1. **早睡的晚上，睡得更久**　10日、12日、13日都在 23:30 前后上床……
+2. **外面一吵，夜里就醒得久**　……
+3. **试过的两个建议都有用**　……
+
+## 平均下来（和前 7 晚比）
+|  | 这 7 晚 | 变化 |
+| --- | --- | --- |
+| 睡着 | 6 小时 52 分 | ▲ 28 分 |
+| 上床 | 23:40 | ▼ 1 小时 3 分 |
+
+## 每晚明细
+| 日期 | 上床 | 起床 | 睡着 | 醒着 | 醒来 |
+| --- | --- | --- | --- | --- | --- |
+| 12月7日 周一 | 23:50 | 06:50 | 6 小时 35 分 | 25 分 | 有点累 |
+| …… |
+
+记录：Apple Watch 5 晚……　✦ ChatGPT 写，12月14日 08:12</pre></section></div></div></div></div>
+</x-dc>
+</body>
+</html>
