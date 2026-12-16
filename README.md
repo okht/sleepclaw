@@ -97,7 +97,7 @@ npm run verify:desktop
 
 The [desktop and CLI](./pi-app/README.md) share the same sleep calculations. Use separate data folders if you run both at once. For Codex or Claude Code, run `npm run plugin:build` in `pi-app/` and follow the [plugin setup guide](./plugins/sleepclaw/README.md). The plugin uses its host's model and a separate data store by default.
 
-- [Desktop design and interaction guide v7.4.1](./docs/redesign-v7/README.md)
+- [Desktop design and interaction guide v7.6](./docs/redesign-v7/README.md) (the app currently implements v7.4.1)
 - [How report metrics are calculated](./docs/redesign-v7/05-report.md)
 - [Shared tools and plugin architecture](./docs/architecture/sleep-tools-plugin.md)
 

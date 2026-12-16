@@ -1,68 +1,77 @@
 # 页面
 
-这里是 v7.4 的全部页面，按区域排。每一页都有截图（screens/，480 宽的窗口，1 倍）和可以在浏览器里打开的高保真（mockups/，点按钮能跳到下一页）。
-文件名前面的 V72、V73、V74 是这一页最后改动的版本，旧版本的同一页不再列出。
+这里是 v7.6 的全部页面，按区域排。每一页都有截图（screens/，480 宽的窗口，1 倍）和可以在浏览器里打开的高保真（mockups/，点按钮能跳到下一页）。
+文件名前面的 V76、V761、V762 是这一页最后改动的版本，旧版本的同一页不再列出。
+卡片、行、图标、进度这些通用的样子写在 06-design-system.md 的「卡片和行的规矩」，这里只写每页特有的。
 
 每页写四件事：做什么用，上面有什么（从上到下），点了去哪，要注意的。〈〉是 app 自己的判断，规则在 02-flow.md。
 
 | 区域 | 页面 | 截图 | 高保真 |
 | --- | --- | --- | --- |
-| 启动和今天 | 启动 | [png](screens/V72-S0-Launch.png) | [html](mockups/V72-S0-Launch.html) |
-| 启动和今天 | 今天（第一次） | [png](screens/V73-A2-First.png) | [html](mockups/V73-A2-First.html) |
-| 启动和今天 | 今天 | [png](screens/V72-A2-Home.png) | [html](mockups/V72-A2-Home.html) |
-| 启动和今天 | 说点别的 | [png](screens/V72-A3-Custom.png) | [html](mockups/V72-A3-Custom.html) |
-| 启动和今天 | 回访 | [png](screens/V72-A1-Checkin.png) | [html](mockups/V72-A1-Checkin.html) |
-| 记录 | 是这一晚吗 | [png](screens/V72-B1-Record.png) | [html](mockups/V72-B1-Record.html) |
-| 记录 | 加上记录（第一次） | [png](screens/V72-B2-NoRecord.png) | [html](mockups/V72-B2-NoRecord.html) |
-| 记录 | 加上记录（怎么导出） | [png](screens/V72-B2b-Help.png) | [html](mockups/V72-B2b-Help.html) |
-| 记录 | 加上记录（文件不对） | [png](screens/V73-N1-ImportFail.png) | [html](mockups/V73-N1-ImportFail.html) |
-| 记录 | 加上记录（没有昨晚） | [png](screens/V73-N2-NoLastNight.png) | [html](mockups/V73-N2-NoLastNight.html) |
-| 记录 | 导入中 | [png](screens/V72-B3-Importing.png) | [html](mockups/V72-B3-Importing.html) |
-| 记录 | 拖文件进来 | [png](screens/V72-X1-Drop.png) | [html](mockups/V72-X1-Drop.html) |
-| 记录 | 选一段睡眠 | [png](screens/V72-B4-Pick.png) | [html](mockups/V72-B4-Pick.html) |
-| 记录 | 自己定时间 | [png](screens/V72-B8-Range.png) | [html](mockups/V72-B8-Range.html) |
-| 问题和整理 | 追问（连了 AI） | [png](screens/V72-B6-Followup.png) | [html](mockups/V72-B6-Followup.html) |
-| 问题和整理 | 基础题 | [png](screens/V72-B5-Question.png) | [html](mockups/V72-B5-Question.html) |
-| 问题和整理 | AI 没接上 | [png](screens/V73-N3-AIDown.png) | [html](mockups/V73-N3-AIDown.html) |
-| 问题和整理 | 整理中 | [png](screens/V72-B7-Working.png) | [html](mockups/V72-B7-Working.html) |
-| 这一晚 | 这一晚 | [png](screens/V72-C1-Night.png) | [html](mockups/V72-C1-Night.html) |
-| 这一晚 | 这一晚（依据展开） | [png](screens/V72-C2-Evidence.png) | [html](mockups/V72-C2-Evidence.html) |
-| 这一晚 | 信息改了 | [png](screens/V72-C4-Stale.png) | [html](mockups/V72-C4-Stale.html) |
-| 这一晚 | 追问这一晚 | [png](screens/V72-C5-Ask.png) | [html](mockups/V72-C5-Ask.html) |
-| 这一晚 | 追问没发出去 | [png](screens/V73-N9-ChatFail.png) | [html](mockups/V73-N9-ChatFail.html) |
-| 这一晚 | 更多菜单 | [png](screens/V74-C6-Menu.png) | [html](mockups/V74-C6-Menu.html) |
-| 这一晚 | 删除以后 | [png](screens/V73-N7-Undo.png) | [html](mockups/V73-N7-Undo.html) |
-| 这一晚 | 没有记录也没连 AI | [png](screens/V72-C3-Local.png) | [html](mockups/V72-C3-Local.html) |
-| 这一晚 | 有记录，没连 AI | [png](screens/V73-C3b-LocalRecord.png) | [html](mockups/V73-C3b-LocalRecord.html) |
-| 这一晚 | AI 出错时的这一晚 | [png](screens/V73-N4-LocalFallback.png) | [html](mockups/V73-N4-LocalFallback.html) |
-| 以前和报告 | 以前 | [png](screens/V74-D1-Past.png) | [html](mockups/V74-D1-Past.html) |
-| 以前和报告 | 选几晚 | [png](screens/V74-R1-Select.png) | [html](mockups/V74-R1-Select.html) |
-| 以前和报告 | 写报告中 | [png](screens/V74-R2-Writing.png) | [html](mockups/V74-R2-Writing.html) |
-| 以前和报告 | 报告（几晚） | [png](screens/V74-R3-Report.png) | [html](mockups/V74-R3-Report.html) |
-| 以前和报告 | 报告（一晚） | [png](screens/V74-R4-ReportOne.png) | [html](mockups/V74-R4-ReportOne.html) |
-| 以前和报告 | 报告（没有 AI 结论） | [png](screens/V74-R5-ReportLocal.png) | [html](mockups/V74-R5-ReportLocal.html) |
-| 以前和报告 | 导出以后 | [png](screens/V74-R6-Exported.png) | [html](mockups/V74-R6-Exported.html) |
-| 以前和报告 | 导出没存上 | [png](screens/V74-R7-SaveFail.png) | [html](mockups/V74-R7-SaveFail.html) |
-| 设置 | 设置（没连 AI） | [png](screens/V72-E0-SettingsOff.png) | [html](mockups/V72-E0-SettingsOff.html) |
-| 设置 | 设置（登录中） | [png](screens/V72-E3-SignIn.png) | [html](mockups/V72-E3-SignIn.html) |
-| 设置 | 设置（登录没成功） | [png](screens/V73-N5-SignInFail.png) | [html](mockups/V73-N5-SignInFail.html) |
-| 设置 | 设置（已连接） | [png](screens/V72-E1-Settings.png) | [html](mockups/V72-E1-Settings.html) |
-| 设置 | 设置（API Key） | [png](screens/V72-E2-ApiKey.png) | [html](mockups/V72-E2-ApiKey.html) |
-| 设置 | 设置（Key 不对） | [png](screens/V73-N6-KeyBad.png) | [html](mockups/V73-N6-KeyBad.html) |
-| 打开时出问题 | 记录读不出来 | [png](screens/V73-N0-DataBroken.png) | [html](mockups/V73-N0-DataBroken.html) |
-| 墨夜 | 今天（墨夜） | [png](screens/V72-G2-Home-Dark.png) | [html](mockups/V72-G2-Home-Dark.html) |
-| 墨夜 | 这一晚（墨夜） | [png](screens/V72-G1-Night-Dark.png) | [html](mockups/V72-G1-Night-Dark.html) |
+| 启动和今天 | 启动 | [png](screens/V76-S0-Launch.png) | [html](mockups/V76-S0-Launch.html) |
+| 启动和今天 | 今天（第一次） | [png](screens/V76-A2-First.png) | [html](mockups/V76-A2-First.html) |
+| 启动和今天 | 今天 | [png](screens/V76-A2-Home.png) | [html](mockups/V76-A2-Home.html) |
+| 启动和今天 | 说点别的 | [png](screens/V76-A3-Custom.png) | [html](mockups/V76-A3-Custom.html) |
+| 启动和今天 | 回访 | [png](screens/V76-A1-Checkin.png) | [html](mockups/V76-A1-Checkin.html) |
+| 记录 | 是这一晚吗 | [png](screens/V76-B1-Record.png) | [html](mockups/V76-B1-Record.html) |
+| 记录 | 加上记录（第一次） | [png](screens/V76-B2-NoRecord.png) | [html](mockups/V76-B2-NoRecord.html) |
+| 记录 | 加上记录（怎么导出） | [png](screens/V76-B2b-Help.png) | [html](mockups/V76-B2b-Help.html) |
+| 记录 | 加上记录（文件不对） | [png](screens/V76-N1-ImportFail.png) | [html](mockups/V76-N1-ImportFail.html) |
+| 记录 | 加上记录（没有昨晚） | [png](screens/V76-N2-NoLastNight.png) | [html](mockups/V76-N2-NoLastNight.html) |
+| 记录 | 导入中 | [png](screens/V76-B3-Importing.png) | [html](mockups/V76-B3-Importing.html) |
+| 记录 | 拖文件进来 | [png](screens/V76-X1-Drop.png) | [html](mockups/V76-X1-Drop.html) |
+| 记录 | 选一段睡眠 | [png](screens/V76-B4-Pick.png) | [html](mockups/V76-B4-Pick.html) |
+| 记录 | 自己定时间 | [png](screens/V76-B8-Range.png) | [html](mockups/V76-B8-Range.html) |
+| 问题和整理 | 追问（连了 AI） | [png](screens/V76-B6-Followup.png) | [html](mockups/V76-B6-Followup.html) |
+| 问题和整理 | 基础题 | [png](screens/V76-B5-Question.png) | [html](mockups/V76-B5-Question.html) |
+| 问题和整理 | AI 没接上 | [png](screens/V76-N3-AIDown.png) | [html](mockups/V76-N3-AIDown.html) |
+| 问题和整理 | 整理中 | [png](screens/V76-B7-Working.png) | [html](mockups/V76-B7-Working.html) |
+| 这一晚 | 这一晚 | [png](screens/V76-C1-Night.png) | [html](mockups/V76-C1-Night.html) |
+| 这一晚 | 这一晚（依据展开） | [png](screens/V761-C2-Evidence.png) | [html](mockups/V761-C2-Evidence.html) |
+| 这一晚 | 信息改了 | [png](screens/V76-C4-Stale.png) | [html](mockups/V76-C4-Stale.html) |
+| 这一晚 | 追问这一晚 | [png](screens/V76-C5-Ask.png) | [html](mockups/V76-C5-Ask.html) |
+| 这一晚 | 追问没发出去 | [png](screens/V76-N9-ChatFail.png) | [html](mockups/V76-N9-ChatFail.html) |
+| 这一晚 | 更多菜单 | [png](screens/V76-C6-Menu.png) | [html](mockups/V76-C6-Menu.html) |
+| 这一晚 | 删除以后 | [png](screens/V76-N7-Undo.png) | [html](mockups/V76-N7-Undo.html) |
+| 这一晚 | 没有记录也没连 AI | [png](screens/V76-C3-Local.png) | [html](mockups/V76-C3-Local.html) |
+| 这一晚 | 有记录，没连 AI | [png](screens/V76-C3b-LocalRecord.png) | [html](mockups/V76-C3b-LocalRecord.html) |
+| 这一晚 | AI 出错时的这一晚 | [png](screens/V76-N4-LocalFallback.png) | [html](mockups/V76-N4-LocalFallback.html) |
+| 以前和报告 | 以前 | [png](screens/V76-D1-Past.png) | [html](mockups/V76-D1-Past.html) |
+| 以前和报告 | 以前（刚开始用） | [png](screens/V76-D1b-PastNew.png) | [html](mockups/V76-D1b-PastNew.html) |
+| 以前和报告 | 回看一晚 | [png](screens/V761-C7-PastNight.png) | [html](mockups/V761-C7-PastNight.html) |
+| 以前和报告 | 回看一晚（只有你说的） | [png](screens/V761-C8-EditNight.png) | [html](mockups/V761-C8-EditNight.html) |
+| 以前和报告 | 选几晚 | [png](screens/V76-R1-Select.png) | [html](mockups/V76-R1-Select.html) |
+| 以前和报告 | 写报告中 | [png](screens/V76-R2-Writing.png) | [html](mockups/V76-R2-Writing.html) |
+| 以前和报告 | 报告（几晚） | [png](screens/V76-R3-Report.png) | [html](mockups/V76-R3-Report.html) |
+| 以前和报告 | 报告（一晚） | [png](screens/V76-R4-ReportOne.png) | [html](mockups/V76-R4-ReportOne.html) |
+| 以前和报告 | 报告（没有 AI 结论） | [png](screens/V76-R5-ReportLocal.png) | [html](mockups/V76-R5-ReportLocal.html) |
+| 以前和报告 | 导出以后 | [png](screens/V76-R6-Exported.png) | [html](mockups/V76-R6-Exported.html) |
+| 以前和报告 | 导出没存上 | [png](screens/V76-R7-SaveFail.png) | [html](mockups/V76-R7-SaveFail.html) |
+| 设置 | 设置（没连 AI） | [png](screens/V761-E0-Settings.png) | [html](mockups/V761-E0-Settings.html) |
+| 设置 | 关于我：加一项（先选） | [png](screens/V762-E4a-AddPick.png) | [html](mockups/V762-E4a-AddPick.html) |
+| 设置 | 关于我：加一项（再写） | [png](screens/V762-E4b-AddWrite.png) | [html](mockups/V762-E4b-AddWrite.html) |
+| 设置 | 关于我：加一项（自己写） | [png](screens/V762-E4c-AddOwn.png) | [html](mockups/V762-E4c-AddOwn.html) |
+| 设置 | 关于我：加好了 | [png](screens/V762-E4d-Added.png) | [html](mockups/V762-E4d-Added.html) |
+| 设置 | 关于我：改一项 | [png](screens/V762-E4e-EditOne.png) | [html](mockups/V762-E4e-EditOne.html) |
+| 设置 | 设置（登录中） | [png](screens/V761-E3-SignIn.png) | [html](mockups/V761-E3-SignIn.html) |
+| 设置 | 设置（登录没成功） | [png](screens/V761-N5-SignInFail.png) | [html](mockups/V761-N5-SignInFail.html) |
+| 设置 | 设置（已连接） | [png](screens/V761-E1-SettingsOn.png) | [html](mockups/V761-E1-SettingsOn.html) |
+| 设置 | 设置（API Key） | [png](screens/V761-E2-ApiKey.png) | [html](mockups/V761-E2-ApiKey.html) |
+| 设置 | 设置（Key 不对） | [png](screens/V761-N6-KeyBad.png) | [html](mockups/V761-N6-KeyBad.html) |
+| 打开时出问题 | 记录读不出来 | [png](screens/V76-N0-DataBroken.png) | [html](mockups/V76-N0-DataBroken.html) |
+| 墨夜 | 今天（墨夜） | [png](screens/V76-G2-Home-Dark.png) | [html](mockups/V76-G2-Home-Dark.html) |
+| 墨夜 | 这一晚（墨夜） | [png](screens/V76-G1-Night-Dark.png) | [html](mockups/V76-G1-Night-Dark.html) |
 
-另外几张大图：[完整流程](screens/V74-01-Flow.png)、[异常和兜底清单](screens/V74-02-Exceptions.png)、[睡眠报告规范](screens/V74-00-Report.png)、[导出的 PDF（A4 三页）](screens/V74-P1-PDF.png)、[字体和图标对照](screens/V72-00-Spec.png)。
+另外几张大图：[完整流程](screens/V76-01-Flow.png)、[异常和兜底清单](screens/V74-02-Exceptions.png)、[睡眠报告规范](screens/V74-00-Report.png)、[导出的 PDF（A4 三页）](screens/V74-P1-PDF.png)、[字体和图标对照](screens/V72-00-Spec.png)、[打磨后的组件和尺寸](screens/V76-01-Kit.png)、[卡片和行的规矩](screens/V762-01-Rules.png)。
 
 
 ## 启动和今天
 
 ### 启动
 
-`V72-S0-Launch`　[高保真](mockups/V72-S0-Launch.html)
+`V76-S0-Launch`　[高保真](mockups/V76-S0-Launch.html)
 
-<img src="screens/V72-S0-Launch.png" width="240" alt="启动">
+<img src="screens/V76-S0-Launch.png" width="240" alt="启动">
 
 **做什么用**：打开 app 时读本地数据、做判断的那一下。
 
@@ -86,15 +95,16 @@
 
 ### 今天（第一次）
 
-`V73-A2-First`　[高保真](mockups/V73-A2-First.html)
+`V76-A2-First`　[高保真](mockups/V76-A2-First.html)
 
-<img src="screens/V73-A2-First.png" width="240" alt="今天（第一次）">
+<img src="screens/V76-A2-First.png" width="240" alt="今天（第一次）">
 
 **做什么用**：第一次打开，或者删掉了唯一的一晚。
 
 **上面有什么**
 
 - 顶栏只有 SleepClaw. 和齿轮，没有日历：还没有任何一晚。
+- 下面一行是一晚的进度（四段：感觉、记录、问题、整理），这一页在第 1 段，四段都还空着。
 - 猫头鹰，「昨晚睡得怎么样？」（t-page，居中）。
 - 四个答案（chip）：很累、有点累、还行、精神。下面一个笔图标（说点别的）。
 
@@ -108,12 +118,13 @@
 **注意**
 
 - 有了第一晚以后，顶栏才出现日历。
+- 进度只在一晚的流程里出现（今天到整理中），出了结果就不显示。
 
 ### 今天
 
-`V72-A2-Home`　[高保真](mockups/V72-A2-Home.html)
+`V76-A2-Home`　[高保真](mockups/V76-A2-Home.html)
 
-<img src="screens/V72-A2-Home.png" width="240" alt="今天">
+<img src="screens/V76-A2-Home.png" width="240" alt="今天">
 
 **做什么用**：每天的第一屏。
 
@@ -132,9 +143,9 @@
 
 ### 说点别的
 
-`V72-A3-Custom`　[高保真](mockups/V72-A3-Custom.html)
+`V76-A3-Custom`　[高保真](mockups/V76-A3-Custom.html)
 
-<img src="screens/V72-A3-Custom.png" width="240" alt="说点别的">
+<img src="screens/V76-A3-Custom.png" width="240" alt="说点别的">
 
 **做什么用**：答案里没有合适的，自己写一句。
 
@@ -155,9 +166,9 @@
 
 ### 回访
 
-`V72-A1-Checkin`　[高保真](mockups/V72-A1-Checkin.html)
+`V76-A1-Checkin`　[高保真](mockups/V76-A1-Checkin.html)
 
-<img src="screens/V72-A1-Checkin.png" width="240" alt="回访">
+<img src="screens/V76-A1-Checkin.png" width="240" alt="回访">
 
 **做什么用**：前一晚点了「今晚试试」的「好」，第二天先问有没有用。
 
@@ -177,21 +188,23 @@
 **注意**
 
 - 每条建议只回访一次。
+- 回访不算一晚的流程，没有进度。
 
 
 ## 记录
 
 ### 是这一晚吗
 
-`V72-B1-Record`　[高保真](mockups/V72-B1-Record.html)
+`V76-B1-Record`　[高保真](mockups/V76-B1-Record.html)
 
-<img src="screens/V72-B1-Record.png" width="240" alt="是这一晚吗">
+<img src="screens/V76-B1-Record.png" width="240" alt="是这一晚吗">
 
 **做什么用**：确认要看的是哪一段记录。
 
 **上面有什么**
 
-- 左上返回。「是这一晚吗？」。
+- 顶上一行：左边返回，中间进度在第 2 段（感觉做完了）。
+- 「是这一晚吗？」。
 - 一条阶段色作息条，两端写开始和结束（23:15、06:45）。
 - 下面两行：日期「12月12日 周六晚」，来源一句话「Apple Watch 记到睡着 7 小时」。
 - 主按钮「是这晚」，文字按钮「换一段」。
@@ -202,18 +215,19 @@
 | --- | --- |
 | 是这晚 | 〈连了 AI？〉 |
 | 换一段 | 选一段睡眠 |
+| 返回 | 今天 |
 
 ### 加上记录（第一次）
 
-`V72-B2-NoRecord`　[高保真](mockups/V72-B2-NoRecord.html)
+`V76-B2-NoRecord`　[高保真](mockups/V76-B2-NoRecord.html)
 
-<img src="screens/V72-B2-NoRecord.png" width="240" alt="加上记录（第一次）">
+<img src="screens/V76-B2-NoRecord.png" width="240" alt="加上记录（第一次）">
 
 **做什么用**：这一晚没有记录，第一次导入。
 
 **上面有什么**
 
-- 左上返回，右上问号（怎么从 iPhone 导出）。
+- 顶上一行：左边返回，中间进度在第 2 段（感觉做完了），右边问号（怎么从 iPhone 导出）。
 - 「加上 Apple Health 的记录？」。
 - 主按钮「导入 Apple Health」，文字按钮「先不用」。
 
@@ -231,9 +245,9 @@
 
 ### 加上记录（怎么导出）
 
-`V72-B2b-Help`　[高保真](mockups/V72-B2b-Help.html)
+`V76-B2b-Help`　[高保真](mockups/V76-B2b-Help.html)
 
-<img src="screens/V72-B2b-Help.png" width="240" alt="加上记录（怎么导出）">
+<img src="screens/V76-B2b-Help.png" width="240" alt="加上记录（怎么导出）">
 
 **做什么用**：不知道怎么从 iPhone 拿到文件。
 
@@ -252,9 +266,9 @@
 
 ### 加上记录（文件不对）
 
-`V73-N1-ImportFail`　[高保真](mockups/V73-N1-ImportFail.html)
+`V76-N1-ImportFail`　[高保真](mockups/V76-N1-ImportFail.html)
 
-<img src="screens/V73-N1-ImportFail.png" width="240" alt="加上记录（文件不对）">
+<img src="screens/V76-N1-ImportFail.png" width="240" alt="加上记录（文件不对）">
 
 **做什么用**：选的文件读不出睡眠。
 
@@ -276,9 +290,9 @@
 
 ### 加上记录（没有昨晚）
 
-`V73-N2-NoLastNight`　[高保真](mockups/V73-N2-NoLastNight.html)
+`V76-N2-NoLastNight`　[高保真](mockups/V76-N2-NoLastNight.html)
 
-<img src="screens/V73-N2-NoLastNight.png" width="240" alt="加上记录（没有昨晚）">
+<img src="screens/V76-N2-NoLastNight.png" width="240" alt="加上记录（没有昨晚）">
 
 **做什么用**：导入过，但记录里没有昨晚（第二天没导新文件，或新文件里也没有）。
 
@@ -301,15 +315,16 @@
 
 ### 导入中
 
-`V72-B3-Importing`　[高保真](mockups/V72-B3-Importing.html)
+`V76-B3-Importing`　[高保真](mockups/V76-B3-Importing.html)
 
-<img src="screens/V72-B3-Importing.png" width="240" alt="导入中">
+<img src="screens/V76-B3-Importing.png" width="240" alt="导入中">
 
 **做什么用**：读取导出文件。
 
 **上面有什么**
 
-- 左上 ×（取消导入）。「正在读取 export.zip」（实际文件名）。
+- 顶上一行：左边 ×（取消导入），中间进度在第 2 段（感觉做完了）。
+- 「正在读取 export.zip」（实际文件名）。
 - 读到的条数（n-hero，单位「条」），随读取增加。下面一根 2px 进度线。
 
 **点了去哪**
@@ -327,9 +342,9 @@
 
 ### 拖文件进来
 
-`V72-X1-Drop`　[高保真](mockups/V72-X1-Drop.html)
+`V76-X1-Drop`　[高保真](mockups/V76-X1-Drop.html)
 
-<img src="screens/V72-X1-Drop.png" width="240" alt="拖文件进来">
+<img src="screens/V76-X1-Drop.png" width="240" alt="拖文件进来">
 
 **做什么用**：任何页面都能把文件拖进窗口导入。
 
@@ -346,19 +361,19 @@
 
 ### 选一段睡眠
 
-`V72-B4-Pick`　[高保真](mockups/V72-B4-Pick.html)
+`V76-B4-Pick`　[高保真](mockups/V76-B4-Pick.html)
 
-<img src="screens/V72-B4-Pick.png" width="240" alt="选一段睡眠">
+<img src="screens/V76-B4-Pick.png" width="240" alt="选一段睡眠">
 
 **做什么用**：换成别的一段（午睡、别的晚上、另一个来源）。
 
 **上面有什么**
 
-- 左上返回，「选一段睡眠」。
-- 一段一行：标题写日期（午睡写「12月13日 周日午睡」），第二行写「23:15 – 06:45，睡着 7 小时」，下面作息条。
-- 当前这段浅底加勾。只有在床时间的段画虚线框，第二行写「在床 7 小时 25 分」。
+- 顶上一行：左边返回，中间进度在第 2 段（感觉做完了）。标题「选一段睡眠」。
+- 一张卡片，一段一行：标题写日期（午睡写「12月13日 周日午睡」），第二行写「23:15 – 06:45，睡着 7 小时」，下面作息条。
+- 当前这段叠 5% 黑，右边勾。只有在床时间的段画虚线框，第二行写「在床 7 小时 25 分」。
 - 同一晚有两个来源时，标题右边写来源；只有一个来源不写。
-- 底部：加号（自己定时间），文字按钮「不用记录」。
+- 卡片下面：加号（自己定时间），文字按钮「不用记录」。
 
 **点了去哪**
 
@@ -370,15 +385,15 @@
 
 ### 自己定时间
 
-`V72-B8-Range`　[高保真](mockups/V72-B8-Range.html)
+`V76-B8-Range`　[高保真](mockups/V76-B8-Range.html)
 
-<img src="screens/V72-B8-Range.png" width="240" alt="自己定时间">
+<img src="screens/V76-B8-Range.png" width="240" alt="自己定时间">
 
 **做什么用**：记录不对或者没有，自己填时间。
 
 **上面有什么**
 
-- 左上返回，「自己定时间」。开始、结束两个日期时间框。
+- 顶上一行：左边返回，中间进度在第 2 段（感觉做完了）。「自己定时间」。开始、结束两个日期时间框。
 - 来源分段控件（Apple Watch / iPhone）；只有一个来源时不出现。
 - 黑色勾（用这段）。
 
@@ -393,17 +408,17 @@
 
 ### 追问（连了 AI）
 
-`V72-B6-Followup`　[高保真](mockups/V72-B6-Followup.html)
+`V76-B6-Followup`　[高保真](mockups/V76-B6-Followup.html)
 
-<img src="screens/V72-B6-Followup.png" width="240" alt="追问（连了 AI）">
+<img src="screens/V76-B6-Followup.png" width="240" alt="追问（连了 AI）">
 
 **做什么用**：连了 AI：AI 针对这一晚出的题，最多 3 个。
 
 **上面有什么**
 
-- 右上「直接看结果」（skip 图标）。
-- 作息条，标出要问的那段（02:00 – 02:20）。
-- 问题「两点醒了 20 分钟，记得是什么吵醒的吗？」，手动分行。
+- 顶上一行：左边返回（上一步），中间进度（感觉、记录做完，第 3 段按第几题填），右边跳过图标（直接看结果）。
+- 整晚一条时间条（12 高）：问到的那段（02:00 – 02:20）原色，其余淡掉；时间标签用一根短线指过去，两头写入睡和醒来的时间（23:15、06:45）。
+- 问题上方一行「1 / 3」（n-small，灰色）。问题「两点醒了 20 分钟，记得是什么吵醒的吗？」，手动分行。
 - 答案 chip：车声、起夜、太热、做梦、记不清。下面笔（自己写）、向右箭头（跳过）。
 
 **点了去哪**
@@ -413,6 +428,7 @@
 | 点答案 | 下一题；没有了就整理中 |
 | 跳过 | 记为未知，下一题 |
 | 直接看结果 | 整理中 |
+| 返回 | 上一题；第一题时回到是这一晚吗 |
 | AI 连不上 | AI 没接上 |
 
 **注意**
@@ -421,15 +437,16 @@
 
 ### 基础题
 
-`V72-B5-Question`　[高保真](mockups/V72-B5-Question.html)
+`V76-B5-Question`　[高保真](mockups/V76-B5-Question.html)
 
-<img src="screens/V72-B5-Question.png" width="240" alt="基础题">
+<img src="screens/V76-B5-Question.png" width="240" alt="基础题">
 
 **做什么用**：没连 AI：本地题库的基础题。
 
 **上面有什么**
 
-- 右上「直接看结果」。「睡前有什么和平时不一样？」。
+- 顶上一行和追问一样：返回、进度、跳过图标（直接看结果）。
+- 问题上方「1 / 3」。「睡前有什么和平时不一样？」。
 - 多选 chip：喝了咖啡、喝了酒、吃得晚、压力大、手机看到很晚、外面吵、都没有。
 - 黑色勾（好）、笔、向右箭头（跳过）。
 
@@ -446,9 +463,9 @@
 
 ### AI 没接上
 
-`V73-N3-AIDown`　[高保真](mockups/V73-N3-AIDown.html)
+`V76-N3-AIDown`　[高保真](mockups/V76-N3-AIDown.html)
 
-<img src="screens/V73-N3-AIDown.png" width="240" alt="AI 没接上">
+<img src="screens/V76-N3-AIDown.png" width="240" alt="AI 没接上">
 
 **做什么用**：连了 AI，但出题时连不上。
 
@@ -469,14 +486,15 @@
 
 ### 整理中
 
-`V72-B7-Working`　[高保真](mockups/V72-B7-Working.html)
+`V76-B7-Working`　[高保真](mockups/V76-B7-Working.html)
 
-<img src="screens/V72-B7-Working.png" width="240" alt="整理中">
+<img src="screens/V76-B7-Working.png" width="240" alt="整理中">
 
 **做什么用**：AI 在整理这一晚。
 
 **上面有什么**
 
+- 顶上只有进度：前三段做完，第 4 段（整理）随进度填。
 - 居中猫头鹰，一行正在做什么（「正在看 02:00 前后的记录」，随进度换），× 取消。
 
 **点了去哪**
@@ -492,19 +510,19 @@
 
 ### 这一晚
 
-`V72-C1-Night`　[高保真](mockups/V72-C1-Night.html)
+`V76-C1-Night`　[高保真](mockups/V76-C1-Night.html)
 
-<img src="screens/V72-C1-Night.png" width="240" alt="这一晚">
+<img src="screens/V76-C1-Night.png" width="240" alt="这一晚">
 
 **做什么用**：这一晚的结果，第一层。
 
 **上面有什么**
 
-- 日期行「12月12日 周六晚」，右边更多（⋯）。
+- 日期行「12月12日 周六晚」，右边更多（⋯）。没有进度。
 - 一句话（t-page），AI 写的后面带 ✦。
 - 睡眠图：四行阶段（醒着、REM、核心、深睡），图上方写时间段、睡着、醒着，图上标出你说的原因（车声）。
-- 今晚试试：小标签、建议（lt-card-title）、黑勾（好）、刷新（换一个）。
-- 「依据」折叠行。最下面问点什么输入框（只在连了 AI 时）。
+- 今晚试试：一张卡片，标签写在卡片里面；建议（lt-card-title）、黑勾（好）、刷新（换一个）。
+- 「依据」是一行卡片，右边向下箭头。最下面问点什么输入框（只在连了 AI 时）。
 
 **点了去哪**
 
@@ -522,18 +540,18 @@
 
 ### 这一晚（依据展开）
 
-`V72-C2-Evidence`　[高保真](mockups/V72-C2-Evidence.html)
+`V761-C2-Evidence`　[高保真](mockups/V761-C2-Evidence.html)
 
-<img src="screens/V72-C2-Evidence.png" width="240" alt="这一晚（依据展开）">
+<img src="screens/V761-C2-Evidence.png" width="240" alt="这一晚（依据展开）">
 
 **做什么用**：第二层：这句话凭什么。
 
 **上面有什么**
 
-- 依据下面原地展开三块：
-- 记录：小标签写来源（Apple Watch 记录），右边「换一段」；8 个数两列（在床、深睡、核心、REM、心率、HRV、呼吸、血氧），标签在数字上面。
-- 你说的：一行一项，标签、蓝字答案、笔图标。
-- ✦ 解读：AI 写的全文。
+- 依据那一行的箭头朝上，下面原地展开三块：
+- 记录：一张卡片，标签写来源（Apple Watch 记录），右边「换一段」；8 个数两列（在床、深睡、核心、REM、心率、HRV、呼吸、血氧），标签在数字上面。
+- 你说的：组名在卡片外面，一行一项：名字靠左，你说的话靠右（蓝色），笔在最右边。
+- ✦ 解读：一张卡片，AI 写的全文。
 
 **点了去哪**
 
@@ -544,9 +562,9 @@
 
 ### 信息改了
 
-`V72-C4-Stale`　[高保真](mockups/V72-C4-Stale.html)
+`V76-C4-Stale`　[高保真](mockups/V76-C4-Stale.html)
 
-<img src="screens/V72-C4-Stale.png" width="240" alt="信息改了">
+<img src="screens/V76-C4-Stale.png" width="240" alt="信息改了">
 
 **做什么用**：改了你说的以后，旧结果不再算数。
 
@@ -567,9 +585,9 @@
 
 ### 追问这一晚
 
-`V72-C5-Ask`　[高保真](mockups/V72-C5-Ask.html)
+`V76-C5-Ask`　[高保真](mockups/V76-C5-Ask.html)
 
-<img src="screens/V72-C5-Ask.png" width="240" alt="追问这一晚">
+<img src="screens/V76-C5-Ask.png" width="240" alt="追问这一晚">
 
 **做什么用**：就这一晚继续问。
 
@@ -580,9 +598,9 @@
 
 ### 追问没发出去
 
-`V73-N9-ChatFail`　[高保真](mockups/V73-N9-ChatFail.html)
+`V76-N9-ChatFail`　[高保真](mockups/V76-N9-ChatFail.html)
 
-<img src="screens/V73-N9-ChatFail.png" width="240" alt="追问没发出去">
+<img src="screens/V76-N9-ChatFail.png" width="240" alt="追问没发出去">
 
 **做什么用**：追问没发出去。
 
@@ -602,9 +620,9 @@
 
 ### 更多菜单
 
-`V74-C6-Menu`　[高保真](mockups/V74-C6-Menu.html)
+`V76-C6-Menu`　[高保真](mockups/V76-C6-Menu.html)
 
-<img src="screens/V74-C6-Menu.png" width="240" alt="更多菜单">
+<img src="screens/V76-C6-Menu.png" width="240" alt="更多菜单">
 
 **做什么用**：第三层：不常用的操作。
 
@@ -627,9 +645,9 @@
 
 ### 删除以后
 
-`V73-N7-Undo`　[高保真](mockups/V73-N7-Undo.html)
+`V76-N7-Undo`　[高保真](mockups/V76-N7-Undo.html)
 
-<img src="screens/V73-N7-Undo.png" width="240" alt="删除以后">
+<img src="screens/V76-N7-Undo.png" width="240" alt="删除以后">
 
 **做什么用**：删除以后能撤销。
 
@@ -651,9 +669,9 @@
 
 ### 没有记录也没连 AI
 
-`V72-C3-Local`　[高保真](mockups/V72-C3-Local.html)
+`V76-C3-Local`　[高保真](mockups/V76-C3-Local.html)
 
-<img src="screens/V72-C3-Local.png" width="240" alt="没有记录也没连 AI">
+<img src="screens/V76-C3-Local.png" width="240" alt="没有记录也没连 AI">
 
 **做什么用**：没有记录，也没连 AI。
 
@@ -671,9 +689,9 @@
 
 ### 有记录，没连 AI
 
-`V73-C3b-LocalRecord`　[高保真](mockups/V73-C3b-LocalRecord.html)
+`V76-C3b-LocalRecord`　[高保真](mockups/V76-C3b-LocalRecord.html)
 
-<img src="screens/V73-C3b-LocalRecord.png" width="240" alt="有记录，没连 AI">
+<img src="screens/V76-C3b-LocalRecord.png" width="240" alt="有记录，没连 AI">
 
 **做什么用**：有记录，但没连 AI。
 
@@ -690,9 +708,9 @@
 
 ### AI 出错时的这一晚
 
-`V73-N4-LocalFallback`　[高保真](mockups/V73-N4-LocalFallback.html)
+`V76-N4-LocalFallback`　[高保真](mockups/V76-N4-LocalFallback.html)
 
-<img src="screens/V73-N4-LocalFallback.png" width="240" alt="AI 出错时的这一晚">
+<img src="screens/V76-N4-LocalFallback.png" width="240" alt="AI 出错时的这一晚">
 
 **做什么用**：连了 AI，但整理时出错。
 
@@ -715,35 +733,137 @@
 
 ### 以前
 
-`V74-D1-Past`　[高保真](mockups/V74-D1-Past.html)
+`V76-D1-Past`　[高保真](mockups/V76-D1-Past.html)
 
-<img src="screens/V74-D1-Past.png" width="240" alt="以前">
+<img src="screens/V76-D1-Past.png" width="240" alt="以前">
 
 **做什么用**：以前的每一晚，和写好的报告。
 
 **上面有什么**
 
 - 标题「以前」，右上报告图标（出报告）和加号（记一段睡眠）。
-- 「报告」：一份一行，深色封面缩略图、日期范围、「7 晚，12月14日写」。没有报告时这一块不出现。
-- 「12 月」，一条时间轴（20:00、00:00、04:00、08:00）。
-- 每晚一行：日期、醒来感觉（蓝字）、作息条（画在同一条时间轴上）、睡着时长、试过的建议（有用时带勾）。
-- 只有在床时间画虚线写「在床」；只有你说的写蓝字「大概 6 小时」；导入了没看过的晚上用灰字。
+- 总览：一张卡片，标签写在里面。「最近 7 晚平均睡着」，6 小时 52 分（n-readout），旁边浅红底小标签「▲28 分」（红涨绿跌）；下面一行「记了 9 晚」「试过的建议 2 条有用」；右上箭头。
+- 「报告」：一份一行，深色封面缩略图、日期范围、「7 晚，12月14日写」。没有报告时这一组不出现。
+- 「12 月」组名那一行写时间刻度（20:00、00:00、04:00、08:00）。
+- 每晚一行：左边 56 宽写日期（日子用 n-metric，下面星期），中间按 20:00 到 10:00 摆 8 高的睡眠条，右边 92 宽写醒来感觉（蓝字）和睡着时长；试过的建议有用时，睡眠条下面写「✓ 关窗有用」。
+- 只有在床时间画虚线、写「在床」；只有你说的不画条，写蓝字「大概 6 小时」；导入了没看过的晚上用灰字。
+- 刚看过的那一晚叠 5% 黑，上下不画线。
 
 **点了去哪**
 
 | 操作或情况 | 去哪 |
 | --- | --- |
-| 点看过的一晚 | 这一晚 |
+| 点今天这一晚（今天回答过醒来感觉的那晚，在最上面） | 这一晚；还没看完时回到停下的那一步 |
+| 点更早的一晚 | 回看一晚 |
+| 点只有你说的一晚 | 回看一晚（只有你说的） |
 | 点灰字的一晚 | 是这一晚吗 |
+| 总览 | 选几晚，最近 7 晚已经选好 |
 | 报告图标 | 选几晚 |
 | 点一份报告 | 报告 |
 | 加号 | 今天 |
 
+**注意**
+
+- 总览怎么算见 08-open-questions.md 第 23 条。记了不到 3 晚时，总览换成「以前（刚开始用）」的样子。
+- 高保真的列表只画了 9 晚，所以写「记了 9 晚」；fixtures 的 14 晚算出来是 14 晚，测试以 fixtures 为准。
+- 高保真里只做了 12月12日 和 12月8日 两晚的回看，其他更早的晚上都跳到 12月12日 那一页。
+
+### 以前（刚开始用）
+
+`V76-D1b-PastNew`　[高保真](mockups/V76-D1b-PastNew.html)
+
+<img src="screens/V76-D1b-PastNew.png" width="240" alt="以前（刚开始用）">
+
+**做什么用**：刚开始用，记了不到 3 晚。
+
+**上面有什么**
+
+- 标题行和以前一样。
+- 总览换成一张卡片：「再记 1 晚，就能看出规律」，右边「2 / 3」，下面三段进度（记了几晚就黑几段）。
+- 「12 月」，每晚一行。这两晚都只有你说的：不画睡眠条，只写日期和醒来感觉。一晚都没有睡眠条时，组名那一行不写时间刻度。
+- 还没有报告，所以没有「报告」这一组。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| 点一晚 | 和以前一样：今天这一晚是这一晚，更早的是回看一晚 |
+| 报告图标 | 选几晚 |
+| 加号 | 今天 |
+
+**注意**
+
+- 记满 3 晚，总览变回平均睡着那一张。一晚也能出报告。
+
+### 回看一晚
+
+`V761-C7-PastNight`　[高保真](mockups/V761-C7-PastNight.html)
+
+<img src="screens/V761-C7-PastNight.png" width="240" alt="回看一晚">
+
+**做什么用**：从以前点开更早的一晚：知道在看哪一晚，也能改你说的。
+
+**上面有什么**
+
+- 顶上一行：左边返回（回到以前），日期「12月12日 周六晚」（t-h3），右边一个 32 高的胶囊装着 ∧（后一晚）和 ∨（前一晚），再右边更多（⋯）。
+- 一句话、睡眠图，和这一晚一样。
+- 你说的放在第一层：组名在卡片外面，一行一项，名字靠左，你说的话靠右（蓝色），笔在最右边。
+- 那晚的建议：一张卡片，标签写在里面，建议原文，下面灰底小标签写后来怎样（「✓ 13日试了，有用」；没试过写「还没试」）。
+- 「依据」一行卡片，展开后是记录和 ✦ 解读（你说的已经在上面）。最下面问点什么输入框（只在连了 AI 时）。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| 返回 | 以前，刚看的那一行叠 5% 黑 |
+| ∧ | 后一晚；到了今天这一晚就是这一晚 |
+| ∨ | 前一晚 |
+| 笔 | 原地改（规矩第 7 条）；改了出现「信息改了」那条提示 |
+| 依据 | 原地展开 |
+| 发一句 | 追问这一晚 |
+| ⋯ | 更多菜单 |
+
+**注意**
+
+- 没有今晚试试，也不出新建议；那晚点过「好」的建议，在这里看后来怎样。
+- 最早的一晚 ∨ 变灰；没有今天这一晚时，最近的一晚 ∧ 变灰。
+
+### 回看一晚（只有你说的）
+
+`V761-C8-EditNight`　[高保真](mockups/V761-C8-EditNight.html)
+
+<img src="screens/V761-C8-EditNight.png" width="240" alt="回看一晚（只有你说的）">
+
+**做什么用**：只有你说的那一晚（没有手表记录）：回看，也能补上几点睡几点起。
+
+**上面有什么**
+
+- 顶上一行和回看一晚一样（「12月8日 周二晚」）。
+- 一句话只复述你说的，原话用蓝字（你觉得睡了大概 6 小时，醒来有点累。）。没有睡眠图。
+- 你说的：醒来、睡了多久、几点睡几点起。图里醒来这一行正在改：下面四个选择片（很累、有点累、还行、精神），当前的选中；笔变成 ×（收起）。
+- 几点睡几点起还空着：值写灰色「—」，右边加号（加上时间）。
+- 那晚的建议：「睡前一小时，把手机放到卧室外。」，小标签「✓ 9日、10日试了，有用」。
+- 最下面「✦ 用 AI 再看一遍」。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| 点一个选择片 | 存下，那一行收起，一句话跟着改 |
+| × | 不改，收起 |
+| 加号（几点睡几点起） | 自己定时间；用这段以后回到这里 |
+| ✦ 用 AI 再看一遍 | 设置（没连 AI）；连上回来自动整理这一晚 |
+| 返回、∧、∨、⋯ | 和回看一晚一样 |
+
+**注意**
+
+- 加上时间以后，这一晚算有了在床时间：以前里画虚线、写「在床」。
+
 ### 选几晚
 
-`V74-R1-Select`　[高保真](mockups/V74-R1-Select.html)
+`V76-R1-Select`　[高保真](mockups/V76-R1-Select.html)
 
-<img src="screens/V74-R1-Select.png" width="240" alt="选几晚">
+<img src="screens/V76-R1-Select.png" width="240" alt="选几晚">
 
 **做什么用**：出报告前选晚上。
 
@@ -767,9 +887,9 @@
 
 ### 写报告中
 
-`V74-R2-Writing`　[高保真](mockups/V74-R2-Writing.html)
+`V76-R2-Writing`　[高保真](mockups/V76-R2-Writing.html)
 
-<img src="screens/V74-R2-Writing.png" width="240" alt="写报告中">
+<img src="screens/V76-R2-Writing.png" width="240" alt="写报告中">
 
 **做什么用**：AI 在写报告。
 
@@ -788,9 +908,9 @@
 
 ### 报告（几晚）
 
-`V74-R3-Report`　[高保真](mockups/V74-R3-Report.html)
+`V76-R3-Report`　[高保真](mockups/V76-R3-Report.html)
 
-<img src="screens/V74-R3-Report.png" width="240" alt="报告（几晚）">
+<img src="screens/V76-R3-Report.png" width="240" alt="报告（几晚）">
 
 **做什么用**：选几晚的报告。
 
@@ -809,9 +929,9 @@
 
 ### 报告（一晚）
 
-`V74-R4-ReportOne`　[高保真](mockups/V74-R4-ReportOne.html)
+`V76-R4-ReportOne`　[高保真](mockups/V76-R4-ReportOne.html)
 
-<img src="screens/V74-R4-ReportOne.png" width="240" alt="报告（一晚）">
+<img src="screens/V76-R4-ReportOne.png" width="240" alt="报告（一晚）">
 
 **做什么用**：只选一晚的报告。
 
@@ -828,9 +948,9 @@
 
 ### 报告（没有 AI 结论）
 
-`V74-R5-ReportLocal`　[高保真](mockups/V74-R5-ReportLocal.html)
+`V76-R5-ReportLocal`　[高保真](mockups/V76-R5-ReportLocal.html)
 
-<img src="screens/V74-R5-ReportLocal.png" width="240" alt="报告（没有 AI 结论）">
+<img src="screens/V76-R5-ReportLocal.png" width="240" alt="报告（没有 AI 结论）">
 
 **做什么用**：没连 AI，或者 AI 写的时候出错。
 
@@ -848,9 +968,9 @@
 
 ### 导出以后
 
-`V74-R6-Exported`　[高保真](mockups/V74-R6-Exported.html)
+`V76-R6-Exported`　[高保真](mockups/V76-R6-Exported.html)
 
-<img src="screens/V74-R6-Exported.png" width="240" alt="导出以后">
+<img src="screens/V76-R6-Exported.png" width="240" alt="导出以后">
 
 **做什么用**：导出存好了。
 
@@ -866,9 +986,9 @@
 
 ### 导出没存上
 
-`V74-R7-SaveFail`　[高保真](mockups/V74-R7-SaveFail.html)
+`V76-R7-SaveFail`　[高保真](mockups/V76-R7-SaveFail.html)
 
-<img src="screens/V74-R7-SaveFail.png" width="240" alt="导出没存上">
+<img src="screens/V76-R7-SaveFail.png" width="240" alt="导出没存上">
 
 **做什么用**：导出没存上。
 
@@ -891,40 +1011,151 @@
 
 ### 设置（没连 AI）
 
-`V72-E0-SettingsOff`　[高保真](mockups/V72-E0-SettingsOff.html)
+`V761-E0-Settings`　[高保真](mockups/V761-E0-Settings.html)
 
-<img src="screens/V72-E0-SettingsOff.png" width="240" alt="设置（没连 AI）">
+<img src="screens/V761-E0-Settings.png" width="240" alt="设置（没连 AI）">
 
 **做什么用**：设置，一页。
 
 **上面有什么**
 
-- 标题「设置」。分组名在内容上面（t-h3）。
-- AI：「没有连接」，主按钮「用 ChatGPT 登录」，文字按钮「其他方式」。
-- 关于我：年龄、平时、工作、咖啡、卧室，一行一项带笔。
-- 记录：文件名和日期范围，× 移除；加号导入。
-- 外观：显示器、太阳、月亮（跟随系统、浅色、深色）。语言：中文 / English。
-- 关于：版本、开源致谢。
+- 标题「设置」。分五组：AI、关于我、记录、通用、关于。组名用 lt-label 写在卡片外面，加号放在组名右边。
+- AI：「ChatGPT」一行，小字「没有连接」，右边黑色小按钮「登录」；下面一行「其他方式」，右边向下箭头。
+- 关于我：年龄、平时、工作、咖啡、卧室，后面是自己加的（图里是宠物），一行一项：名字、值、笔。空着的值写灰色「—」。
+- 记录：文件名和日期范围两行，右边 ×（移除）；组名右边加号（导入）。
+- 通用：外观（显示器、太阳、月亮：跟随系统、浅色、深色）和语言（中文 / English），都是分段控件。
+- 关于：版本 0.1.0；开源致谢，右边箭头。
 
 **点了去哪**
 
 | 操作或情况 | 去哪 |
 | --- | --- |
-| 用 ChatGPT 登录 | 登录中，同时打开浏览器 |
-| 其他方式 | 展开 API Key |
+| 登录 | 登录中，同时打开浏览器 |
+| 其他方式 | 原地展开 API Key |
+| 关于我的加号 | 关于我：加一项（先选） |
+| 关于我的笔 | 关于我：改一项 |
+| 记录的加号 | Windows 选文件窗口，然后导入中 |
+
+### 关于我：加一项（先选）
+
+`V762-E4a-AddPick`　[高保真](mockups/V762-E4a-AddPick.html)
+
+<img src="screens/V762-E4a-AddPick.png" width="240" alt="关于我：加一项（先选）">
+
+**做什么用**：关于我加一项：先选是什么。
+
+**上面有什么**
+
+- 关于我组名右边的加号按下（叠 6% 黑），从它下面弹出菜单，和更多菜单一个样子：白底，圆角 14，带阴影，每项 40 高。
+- 菜单：运动、午睡、喝酒、孩子、同睡的人、通勤、身体状况；分隔线下面「自己写」，右边笔。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| 点一项 | 加一项（再写） |
+| 自己写 | 加一项（自己写） |
+| Esc 或点别处 | 菜单收起 |
+
+**注意**
+
+- 已经加过的那一项不再出现在菜单里（08-open-questions.md 第 24 条）。
+
+### 关于我：加一项（再写）
+
+`V762-E4b-AddWrite`　[高保真](mockups/V762-E4b-AddWrite.html)
+
+<img src="screens/V762-E4b-AddWrite.png" width="240" alt="关于我：加一项（再写）">
+
+**做什么用**：选好了，写内容。
+
+**上面有什么**
+
+- 菜单收起，关于我卡片最后多一行（56 高，叠 3% 黑）：左边是选的名字（运动），右边 40 高的输入框（写的时候白底黑框），最右边 32 的黑色 ✓（存）。
+- 光标直接在输入框里，提示文字写个例子（运动是「比如：每周跑三次，晚上 8 点」；每一项的例子在 strings.json 的 `profile.placeholder`）。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| ✓ 或回车 | 关于我：加好了 |
+| Esc 或点别处 | 这一行直接消失，什么都不存 |
+
+### 关于我：加一项（自己写）
+
+`V762-E4c-AddOwn`　[高保真](mockups/V762-E4c-AddOwn.html)
+
+<img src="screens/V762-E4c-AddOwn.png" width="240" alt="关于我：加一项（自己写）">
+
+**做什么用**：菜单里没有的，自己写名称。
+
+**上面有什么**
+
+- 最后一行左边也是输入框（提示「名称」），右边输入框（提示「内容」），最右边 ✓。
+- 两个都写了 ✓ 才能点，之前是灰的。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| ✓ 或回车 | 关于我：加好了 |
+| Esc 或点别处 | 这一行直接消失 |
+
+### 关于我：加好了
+
+`V762-E4d-Added`　[高保真](mockups/V762-E4d-Added.html)
+
+<img src="screens/V762-E4d-Added.png" width="240" alt="关于我：加好了">
+
+**做什么用**：加好了。
+
+**上面有什么**
+
+- 新的一行变回普通的行（名字、值、笔），先叠 5% 黑，几秒后褪掉。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| 笔 | 关于我：改一项 |
+
+**注意**
+
+- 自己加的和默认的长得一样，都交给 AI 当背景；本地规则只用默认 5 项。
+
+### 关于我：改一项
+
+`V762-E4e-EditOne`　[高保真](mockups/V762-E4e-EditOne.html)
+
+<img src="screens/V762-E4e-EditOne.png" width="240" alt="关于我：改一项">
+
+**做什么用**：改关于我里的一项。
+
+**上面有什么**
+
+- 点笔，那一行原地变成正在改的样子（56 高，叠 3% 黑）：值变成 40 高的输入框，光标在最后，笔换成 ✓。
+
+**点了去哪**
+
+| 操作或情况 | 去哪 |
+| --- | --- |
+| ✓ 或回车 | 存下，变回普通的行 |
+| Esc 或点别处 | 不改 |
+| 内容删空再点 ✓ | 默认 5 项变回空着（灰色「—」）；自己加的这一项删掉（08-open-questions.md 第 25 条） |
 
 ### 设置（登录中）
 
-`V72-E3-SignIn`　[高保真](mockups/V72-E3-SignIn.html)
+`V761-E3-SignIn`　[高保真](mockups/V761-E3-SignIn.html)
 
-<img src="screens/V72-E3-SignIn.png" width="240" alt="设置（登录中）">
+<img src="screens/V761-E3-SignIn.png" width="240" alt="设置（登录中）">
 
 **做什么用**：在浏览器里登录 ChatGPT。
 
 **上面有什么**
 
-- AI：圆点和「在浏览器里完成登录」；外链（重新打开登录页）、×（取消）。
-- 「没有自动跳回？」展开：粘贴浏览器地址的输入框和黑勾（完成）。
+- AI：「ChatGPT」一行，小字「在浏览器里完成登录」，右边 ×（取消）。
+- 下面一行「重新打开登录页」，右边外链图标。
+- 「没有自动跳回？」一行，箭头展开：粘贴浏览器地址的输入框和黑色 ✓（完成）。
 
 **点了去哪**
 
@@ -937,15 +1168,15 @@
 
 ### 设置（登录没成功）
 
-`V73-N5-SignInFail`　[高保真](mockups/V73-N5-SignInFail.html)
+`V761-N5-SignInFail`　[高保真](mockups/V761-N5-SignInFail.html)
 
-<img src="screens/V73-N5-SignInFail.png" width="240" alt="设置（登录没成功）">
+<img src="screens/V761-N5-SignInFail.png" width="240" alt="设置（登录没成功）">
 
 **做什么用**：浏览器里没登录上（关了页面或没授权）。
 
 **上面有什么**
 
-- AI 下面琥珀色一行「没登录上 ChatGPT」，黑色刷新（重试），「其他方式」。
+- AI：「ChatGPT」一行，小字换成琥珀色「没登录上」，右边黑色小按钮「重试」；下面「其他方式」。
 
 **点了去哪**
 
@@ -956,21 +1187,22 @@
 
 ### 设置（已连接）
 
-`V72-E1-Settings`　[高保真](mockups/V72-E1-Settings.html)
+`V761-E1-SettingsOn`　[高保真](mockups/V761-E1-SettingsOn.html)
 
-<img src="screens/V72-E1-Settings.png" width="240" alt="设置（已连接）">
+<img src="screens/V761-E1-SettingsOn.png" width="240" alt="设置（已连接）">
 
 **做什么用**：连好了。
 
 **上面有什么**
 
-- AI：「已连接 ChatGPT」，模型下拉，退出图标。
+- AI：「ChatGPT」一行，小字「已连接」，右边退出图标；下面一行「模型」，右边写当前模型（gpt-5.6-sol）和向下箭头。
 
 **点了去哪**
 
 | 操作或情况 | 去哪 |
 | --- | --- |
 | 退出 | 没连 AI |
+| 模型 | 下拉选模型 |
 
 **注意**
 
@@ -978,15 +1210,15 @@
 
 ### 设置（API Key）
 
-`V72-E2-ApiKey`　[高保真](mockups/V72-E2-ApiKey.html)
+`V761-E2-ApiKey`　[高保真](mockups/V761-E2-ApiKey.html)
 
-<img src="screens/V72-E2-ApiKey.png" width="240" alt="设置（API Key）">
+<img src="screens/V761-E2-ApiKey.png" width="240" alt="设置（API Key）">
 
 **做什么用**：用自己的 API Key。
 
 **上面有什么**
 
-- 「其他方式」展开一张卡：服务（Anthropic / OpenAI / 自定义）；自定义时多出地址、协议（OpenAI 兼容 / Anthropic）；模型；API Key；黑勾（连接）。
+- 「其他方式」那一行箭头朝上，卡片里原地展开：服务（Anthropic / OpenAI / 自定义，分段控件）；自定义时多出地址、协议（OpenAI 兼容 / Anthropic）；模型；API Key；右下黑色 ✓（连接）。
 
 **点了去哪**
 
@@ -1001,15 +1233,15 @@
 
 ### 设置（Key 不对）
 
-`V73-N6-KeyBad`　[高保真](mockups/V73-N6-KeyBad.html)
+`V761-N6-KeyBad`　[高保真](mockups/V761-N6-KeyBad.html)
 
-<img src="screens/V73-N6-KeyBad.png" width="240" alt="设置（Key 不对）">
+<img src="screens/V761-N6-KeyBad.png" width="240" alt="设置（Key 不对）">
 
 **做什么用**：Key 验证失败。
 
 **上面有什么**
 
-- API Key 输入框红框，下面红字「这个 Key 用不了，换一个」。
+- API Key 输入框红框，下面红字「这个 Key 用不了，换一个」。服务和模型保持刚才填的。
 
 **点了去哪**
 
@@ -1022,9 +1254,9 @@
 
 ### 记录读不出来
 
-`V73-N0-DataBroken`　[高保真](mockups/V73-N0-DataBroken.html)
+`V76-N0-DataBroken`　[高保真](mockups/V76-N0-DataBroken.html)
 
-<img src="screens/V73-N0-DataBroken.png" width="240" alt="记录读不出来">
+<img src="screens/V76-N0-DataBroken.png" width="240" alt="记录读不出来">
 
 **做什么用**：本地数据库读不出来。
 
@@ -1049,9 +1281,9 @@
 
 ### 今天（墨夜）
 
-`V72-G2-Home-Dark`　[高保真](mockups/V72-G2-Home-Dark.html)
+`V76-G2-Home-Dark`　[高保真](mockups/V76-G2-Home-Dark.html)
 
-<img src="screens/V72-G2-Home-Dark.png" width="240" alt="今天（墨夜）">
+<img src="screens/V76-G2-Home-Dark.png" width="240" alt="今天（墨夜）">
 
 **做什么用**：墨夜主题的今天。
 
@@ -1065,9 +1297,9 @@
 
 ### 这一晚（墨夜）
 
-`V72-G1-Night-Dark`　[高保真](mockups/V72-G1-Night-Dark.html)
+`V76-G1-Night-Dark`　[高保真](mockups/V76-G1-Night-Dark.html)
 
-<img src="screens/V72-G1-Night-Dark.png" width="240" alt="这一晚（墨夜）">
+<img src="screens/V76-G1-Night-Dark.png" width="240" alt="这一晚（墨夜）">
 
 **做什么用**：墨夜主题的这一晚。
 

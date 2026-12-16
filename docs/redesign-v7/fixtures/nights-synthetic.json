@@ -1725,6 +1725,31 @@
     "awake": 9,
     "bed": -67
    }
+  },
+  "pastSummary": {
+   "note": "「以前」最上面的总览。规则见 08-open-questions.md 第 23 条。高保真的列表只画了 9 晚，所以那里写「记了 9 晚」；测试以这里为准。",
+   "window": [
+    "2026-12-07",
+    "2026-12-13"
+   ],
+   "nightsInAverage": 5,
+   "averageAsleep": 412,
+   "averageAsleepExact": 412.4,
+   "previousWindow": [
+    "2026-11-30",
+    "2026-12-06"
+   ],
+   "nightsInPrevious": 6,
+   "previousAverageAsleep": 384.0,
+   "change": 28,
+   "logged": 14,
+   "helpedTips": 2,
+   "display": {
+    "average": "6 小时 52 分",
+    "change": "▲28 分",
+    "logged": "记了 14 晚",
+    "helped": "2 条有用"
+   }
   }
  }
 }
