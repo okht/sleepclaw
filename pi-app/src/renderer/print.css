@@ -28,6 +28,8 @@
 .sheet .rt td,.sheet .rt th { padding:8px 5px 8px 0; font-size:12px; line-height:17px }
 .sheet .rt th { font-weight:500 }
 .sheet .diary tr { break-inside:avoid }
+.sheet .diary:not(.self-reported) th { overflow-wrap:normal; text-align:left }
+.sheet .diary:not(.self-reported) td:nth-last-child(3) { overflow-wrap:normal }
 .sheet .diary:not(.self-reported) td:nth-last-child(-n+2) { width:12%; text-align:left }
 .sheet .diary .rt :is(td,th) { font-size:12px; vertical-align:top }
 .sheet .next .lt-card-title { font-size:18px; line-height:23px }
