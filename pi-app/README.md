@@ -2,6 +2,14 @@
 
 Windows x64 本地睡眠记录应用。桌面流程依据 [v7.4.1 交接稿](../docs/redesign-v7/README.md) 实现。v7.4.1 指交互设计版本，程序版本由 `package.json` 管理。
 
+[查看应用截图](../README.md) · [7 晚 PDF 示例](../assets/demo/v7/week.pdf) · [Markdown 示例](../assets/demo/v7/week.md)
+
+## 首次运行
+
+从源码启动时，在 PowerShell 7 中进入 `pi-app/`，先运行 `npm ci`，再运行 `npm start`。首次准备字体和运行依赖需要联网。已有免安装版时，直接打开目录中的 `sleepclaw.exe`。
+
+首次打开可以直接记录昨晚的感受。右上角的六齿齿轮打开「设置」，「外观」里的太阳切换到浅色模式。示例中的健康记录和解读均为合成内容，应用首次启动时不会载入这些示例。
+
 ## 使用
 
 1. 打开 `out/SleepClaw-win32-x64/sleepclaw.exe`。直接运行时保留同目录的资源和 DLL。安装器在 `out/make/squirrel.windows/x64/SleepClaw-Setup.exe`。
