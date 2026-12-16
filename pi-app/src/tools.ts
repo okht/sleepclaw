@@ -64,6 +64,7 @@ export function createSleepTools(store: SleepStore, options: { investigationId?:
     }),
     tool('sleep_question', 'One follow-up', 'Persist one useful next question before asking it. Already known or skipped topics require a specific reason explaining what new distinction needs clarification; do not repeat a question or reuse its generic questionnaire reason. Respect skipped answers and direct report requests.', {
       topic: text(101), text: text(), reason: Type.Optional(text()), scope,
+      options: Type.Optional(Type.Array(text(12), { maxItems: 6 })), multi: Type.Optional(Type.Boolean()),
     }, false, (params, id) => {
       const topic = canonicalFactTopic(params.topic, params.scope);
       const answered = store.snapshot(id).facts.some(fact => fact.scope === params.scope && fact.topic === topic);
@@ -72,7 +73,7 @@ export function createSleepTools(store: SleepStore, options: { investigationId?:
         const generic = [...questionDefinitions('zh'), ...questionDefinitions('en')].some(question => question.reason === reason);
         if (reason.length < 8 || (reason.match(/\p{L}/gu)?.length ?? 0) < 4 || reason === params.text.trim() || generic || /^(?:clarify|clarification|confirm|confirmation|need more info|more information|to understand better|补充信息|进一步了解|需要确认|需要澄清)[.!。！]*$/i.test(reason)) throw new Error('QUESTION_ALREADY_ANSWERED');
       }
-      return store.saveQuestion(id, { id: randomUUID(), ...params, topic });
+      return store.saveQuestion(id, { id: randomUUID(), ...params, topic, ...(store.getInvestigation(id).night ? { ai: true } : {}) });
     }),
     tool('sleep_target', 'Select sleep', 'Set episode and source only after the user explicitly selects or unambiguously identifies them. Time strings must include a timezone. Never silently select the newest episode. When sleepEpisodeId changes, read sleep_context again and use only its current facts; another episode\'s statements need explicit user confirmation.', {
       start: text(80), end: text(80), source: text(500), scope: Type.Optional(sleepScope),

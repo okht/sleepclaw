@@ -1,3 +1,6 @@
+import type { NightRow } from '../shared/night.js';
+import { clockOf, duration as intervalMinutes, formatDuration, longestWake, timeName } from './night.js';
+import strings from '../renderer/strings.json' with { type: 'json' };
 import type { Analysis, Fact, Feedback, HealthRecord, Investigation, Metric, Report } from '../shared/types.js';
 import { factTopicLabel } from '../shared/fact-contract.js';
 import { reportsForEpisode } from '../shared/episode.js';
@@ -190,4 +193,40 @@ export function renderReport(report: Omit<Report, 'markdown'>): string {
     `## ${zh ? '今晚最值得做的一件事' : 'One next action'}`, '', report.action || (zh ? '暂不新增行动建议。你可以保留这份记录，或补充实际限制后再生成建议。' : 'No new action is suggested for now. You may keep this record or share practical constraints before generating another suggestion.'), '',
     `## ${zh ? '分析局限' : 'Limitations'}`, '', ...report.limitations.map(l => `- ${l}`), '',
   ].join('\n');
+}
+
+export function nightSummary(row: NightRow, language: 'zh' | 'en') {
+  const zh = language === 'zh';
+  if (row.asleep === undefined) {
+    const said = row.said.find(f => f.topic === 'recovery')?.text ?? row.said[0]?.text;
+    if (said) return zh ? `你说「${said}」。` : `You said 「${said}」.`;
+    return row.inBed != null ? (zh ? '在床 ' : 'In bed for ') + formatDuration(row.inBed,language) : row.label;
+  }
+  const asleep = formatDuration(row.asleep,language);
+  const awake = row.awake ? formatDuration(row.awake,language) : '';
+  const wake = longestWake(row.stages ?? []);
+  let line = zh ? `睡了 ${asleep}` : `You slept for ${asleep}`;
+  if (awake) line += zh ? `，醒着 ${awake}` : ` and were awake for ${awake}`;
+  if (wake && intervalMinutes(wake) > 10) {
+    const when = timeName(clockOf(wake.start),language), howLong = formatDuration(intervalMinutes(wake),language);
+    line += zh ? `，其中${when}醒了 ${howLong}` : `, including ${howLong} at ${when}`;
+  }
+  return line + (zh ? '。' : '.');
+}
+const nightActions = [
+  [5,'睡前关上临街那扇窗','Close the window facing the street before bed'],
+  [4,'睡前一小时把手机放到卧室外','Leave your phone outside the bedroom an hour before bed'],
+  [0,'下午两点以后不喝咖啡','Skip coffee after 2 pm'],
+  [1,'睡前三小时不喝酒','Skip alcohol in the three hours before bed'],
+  [2,'睡前三小时吃完晚饭','Finish dinner three hours before bed'],
+  [3,'睡前把明天要做的事写在纸上','Write down tomorrow’s tasks before bed'],
+  [-1,'今晚比昨晚早半小时上床','Go to bed half an hour earlier tonight'],
+  [-1,'睡前把卧室的灯调暗','Dim the bedroom lights before bed'],
+  [-1,'睡前把手机调成勿扰模式','Turn on Do Not Disturb before bed'],
+] as const;
+export function tonightAction(row: NightRow, language: 'zh' | 'en', excluded: string[] = []) {
+  const context = row.said.filter(f => /recent_context|beforeSleep|woke|wake_reason/.test(f.topic)).map(f => f.text).join('、');
+  const choices = nightActions.filter(([i]) => i < 0 || (['zh','en'] as const).some(l => context.includes(strings[l].questions.options.beforeSleep[i])))
+    .map(a => a[language === 'zh' ? 1 : 2]);
+  return choices.find(a => !excluded.includes(a)) ?? choices.find(a => a !== excluded.at(-1))!;
 }

@@ -6,4 +6,8 @@ Sleep/health sample statistics additionally use simple-statistics 7.12.0 (ISC). 
 
 Dependency license files are retained in distributed runtime dependencies (inside runtime.asar). Bundled UI dependency license texts are collected as THIRD_PARTY_NOTICES.txt at the root of that archive, and at runtime/THIRD_PARTY_NOTICES.txt in a source build. SleepClaw's owl and CSS typography tokens originate from the user's SleepClaw design system; its original LICENSE is included both in that notice bundle and in src/renderer/assets/DESIGN-SYSTEM-LICENSE. The application LICENSE covers this new pi-app implementation; historical source outside pi-app keeps its original terms.
 
-Source repositories and architecture decisions are documented in ../docs/architecture/pi-desktop.md. SleepClaw is not affiliated with these projects. The legacy Grok/ClawCode runtimes are not part of this application build.
+Desktop behavior and verification are documented in pi-app/README.md and docs/redesign-v7/. The Windows build includes Electron's LICENSE and LICENSES.chromium.html alongside the executable. SleepClaw is not affiliated with these projects. The legacy Grok/ClawCode runtimes are not part of this application build.
+
+## HarmonyOS Sans
+
+SleepClaw uses unmodified HarmonyOS Sans and HarmonyOS Sans SC by Huawei. The original copyright and license notice accompanies this application in HarmonyOS-Sans-LICENSE.txt. Source builds retain it in src/renderer/assets/fonts/LICENSE.txt.

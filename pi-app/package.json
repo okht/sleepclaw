@@ -8,7 +8,8 @@
   "license": "MIT",
   "main": ".webpack/main",
   "scripts": {
-    "prestart": "node scripts/runtime.cjs",
+    "prestart": "node scripts/fonts.cjs && node scripts/runtime.cjs",
+    "pretest": "node scripts/fonts.cjs",
     "start": "electron-forge start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
@@ -25,7 +26,9 @@
     "tools": "tsx src/tools-cli.ts",
     "mcp": "tsx src/tools-cli.ts mcp",
     "plugin:build": "tsx scripts/build-plugin.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "test:v7": "node scripts/fonts.cjs && tsx --test tests/v7-*.test.ts",
+    "verify:desktop": "tsx scripts/verify-desktop.ts && tsx scripts/verify-desktop.ts reports && tsx scripts/verify-desktop.ts ai && tsx scripts/verify-desktop.ts day2 && tsx scripts/verify-desktop.ts broken && tsx scripts/verify-desktop.ts restore"
   },
   "engines": {
     "node": ">=24.13.0"
@@ -34,9 +37,6 @@
     "@assistant-ui/react": "0.15.21",
     "@earendil-works/pi-ai": "1.0.0",
     "@earendil-works/pi-coding-agent": "1.0.0",
-    "@fontsource-variable/inter": "5.3.0",
-    "@fontsource-variable/noto-sans-sc": "5.3.0",
-    "@fontsource-variable/unbounded": "5.3.0",
     "@modelcontextprotocol/sdk": "1.30.0",
     "i18next": "25.5.2",
     "react": "19.2.7",

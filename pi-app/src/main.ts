@@ -1,3 +1,8 @@
+import { screen, nativeTheme } from 'electron';
+import type { SleepReport } from './shared/night';
+import { windowBounds, type SavedBounds } from './window-chrome';
+import { reportName } from './domain/report-format';
+import { saveReportFile } from './export';
 import { app, BrowserWindow, dialog, ipcMain, safeStorage, shell, utilityProcess, type UtilityProcess } from 'electron';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -48,7 +53,11 @@ function sendToWindow(channel: string, value: unknown): void {
   if (window && !window.isDestroyed() && !window.webContents.isDestroyed()) window.webContents.send(channel, value);
 }
 const pending = new Map<string, { resolve: (value: unknown) => void; reject: (error: Error) => void; timer: NodeJS.Timeout }>();
-const allowed = new Set(['state','language','configure','loginSubscription','configureSubscription','logoutSubscription','submitSubscriptionCode','openSubscriptionLogin','new','select','import','target','answer','resume','continueLocal','continueWithModel','retryFollowup','fact','send','report','reportLocal','feedback','delete','deleteImport','deleteFact','cancel']);
+const allowed = new Set(['state','language','appearance','configure','disconnect','loginSubscription','configureSubscription',
+  'logoutSubscription','submitSubscriptionCode','openSubscriptionLogin','select','import','feedback','deleteImport','deleteFact','cancel',
+  'startNight','chooseNight','answerNight','retryQuestion','nightResult','checkin','deleteNight','undoDelete','editAnswer','setProfile',
+  'reportCreate','reportRetry','reportRewrite','reportDelete','reportAsk','reportOpen','reportAction','askNight','retrySend','anotherAction',
+  'restoreBackup','resetData']);
 function request(method: string, params?: Record<string, unknown>): Promise<unknown> {
   return new Promise((resolvePromise, reject) => {
     if (!worker) return reject(new Error('NOT_READY'));
@@ -113,8 +122,11 @@ app.whenReady().then(async () => {
     for (const item of pending.values()) { clearTimeout(item.timer); item.reject(new Error('WORKER_EXITED')); } pending.clear();
     sendToWindow('sleepclaw:event', { type: 'error', code: 'WORKER_EXITED', message: 'SleepClaw needs to restart. Saved data is retained. / 请重新打开，已保存的数据会保留。' });
   });
-  const state = await request('boot', { home, apiKey, subscriptionCredential }) as AppSnapshot;
+  // Let the launch screen paint while SQLite checks the library and creates today's backup.
+  const boot = request('boot',{home,apiKey,subscriptionCredential,language:app.getLocale().startsWith('zh')?'zh':'en'})
+    .then(value=>({ok:true as const,appearance:(value as AppSnapshot).appearance}),()=>({ok:false as const}));
   if (smoke) {
+    if (!(await boot).ok) throw new Error('NOT_READY');
     const modelUrl = process.env.SLEEPCLAW_SMOKE_MODEL_URL;
     if (modelUrl) {
       const parsed = new URL(modelUrl);
@@ -130,9 +142,34 @@ app.whenReady().then(async () => {
   }
   const iconFile = process.platform === 'win32' ? 'sleepclaw.ico' : 'sleepclaw.png';
   const icon = app.isPackaged ? join(process.resourcesPath, 'icons', iconFile) : resolve(__dirname, '..', '..', 'assets', 'icons', iconFile);
-  window = new BrowserWindow({ width: 1200, height: 840, minWidth: 800, minHeight: 600, title: 'SleepClaw', icon, ...windowChromeOptions('dark'),
-    show: false, webPreferences: { preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY, nodeIntegration: false, contextIsolation: true, sandbox: true } });
+  const positionFile = join(home,'window.json');
+  let saved: SavedBounds | undefined;
+  try { saved = JSON.parse(readFileSync(positionFile,'utf8')); } catch { /* Center a new window. */ }
+  const bounds = windowBounds(screen.getPrimaryDisplay().workArea,saved,screen.getAllDisplays().map(d => d.workArea));
+  let appearance:NonNullable<AppSnapshot['appearance']> = 'system';
+  try {
+    const saved = JSON.parse(readFileSync(join(home,'settings.json'),'utf8'));
+    if (saved.appearance==='dark' || saved.appearance==='light') appearance=saved.appearance;
+  } catch { /* Follow the system on first launch. */ }
+  const theme = () => appearance === 'system' ? (nativeTheme.shouldUseDarkColors ? 'dark' : 'light') : appearance;
+  window = new BrowserWindow({ ...bounds, title:'SleepClaw',icon,...windowChromeOptions(theme()),
+    show: false, webPreferences: { preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY, nodeIntegration: false, contextIsolation: true, sandbox: true, backgroundThrottling:!uiTest } });
   window.removeMenu();
+  const saveBounds = () => {
+    if (!window || window.isDestroyed() || window.isMinimized()) return;
+    const { x,y,height } = window.getBounds();
+    try { writeFileSync(positionFile,JSON.stringify({x,y,height})); } catch { /* Use defaults next time. */ }
+  };
+  let saveTimer: NodeJS.Timeout;
+  const moved = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveBounds,500); };
+  window.on('moved',moved).on('resized',moved);
+  window.on('close',() => { clearTimeout(saveTimer); saveBounds(); });
+  nativeTheme.on('updated',() => {
+    if (!window || appearance !== 'system') return;
+    const overlay = titleBarOverlay(theme());
+    if (process.platform !== 'darwin') window.setTitleBarOverlay(overlay);
+    window.setBackgroundColor(overlay.color!);
+  });
   window.on('closed', () => { window = undefined; });
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', event => event.preventDefault());
@@ -143,7 +180,51 @@ app.whenReady().then(async () => {
     const picked = await dialog.showOpenDialog(window!, { properties: ['openFile'], filters: [{ name: 'Apple Health', extensions: ['zip', 'xml'] }] });
     return picked.canceled ? null : picked.filePaths[0];
   });
+  let savedPath: string | undefined;
+  const printing = new Map<number,{report:SleepReport; ready:() => void}>();
+  async function renderPdf(report: SleepReport) {
+    const page = new BrowserWindow({show:false,width:794,height:1123,webPreferences:{
+      preload:MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,contextIsolation:true,sandbox:true,nodeIntegration:false,backgroundThrottling:false,
+    }});
+    const id = page.webContents.id;
+    page.webContents.setWindowOpenHandler(() => ({ action:'deny' }));
+    page.webContents.on('will-navigate',event => event.preventDefault());
+    let timer: NodeJS.Timeout | undefined;
+    try {
+      const ready = new Promise<void>(resolve => printing.set(id,{report,ready:resolve}));
+      await page.loadURL(MAIN_WINDOW_WEBPACK_ENTRY + '#print/' + encodeURIComponent(report.id));
+      await Promise.race([ready,new Promise<never>((_,reject) => { timer = setTimeout(() => reject(new Error('EXPORT_FAILED')),20000); })]);
+      return await page.webContents.printToPDF({pageSize:'A4',printBackground:true,preferCSSPageSize:true,
+        margins:{top:0,bottom:0,left:0,right:0}});
+    } finally { clearTimeout(timer); printing.delete(id); if (!page.isDestroyed()) page.destroy(); }
+  }
+  ipcMain.handle('sleepclaw:export-report',async (event,{id,preview}: {id:string;preview?:string}) => {
+    if (!trusted(event)) throw new Error('FORBIDDEN');
+    try {
+      const current = await request('state') as AppSnapshot;
+      const report = current.sleepReports?.find(r => r.id === id);
+      if (!report) return {status:'failed'};
+      let path: string | undefined;
+      if (uiTest && (preview === 'pdf' || preview === 'md')) path = join(home,'ui-report.' + preview);
+      else {
+        const picked = await dialog.showSaveDialog(window!,{
+          defaultPath:reportName(report.facts) + '.pdf',
+          filters:[{name:'PDF',extensions:['pdf']},{name:'Markdown',extensions:['md']}],
+        });
+        if (picked.canceled) return {status:'cancelled'};
+        path = picked.filePath;
+      }
+      const result = await saveReportFile(report,path,() => renderPdf(report));
+      if (result.status === 'saved') savedPath = path;
+      return result;
+    } catch { return {status:'failed'}; }
+  });
   ipcMain.handle('sleepclaw:request', async (event, method: string, params?: Record<string, unknown>) => {
+    const print = printing.get(event.sender.id);
+    if (print && event.senderFrame === event.sender.mainFrame && params?.id === print.report.id) {
+      if (method === 'printData') return print.report;
+      if (method === 'printReady') { print.ready(); return; }
+    }
     if (!trusted(event)) throw new Error('FORBIDDEN');
     if (method === 'windowTheme') {
       const theme = parseWindowTheme(params);
@@ -156,11 +237,22 @@ app.whenReady().then(async () => {
       const preview = await window!.webContents.capturePage(undefined, { stayHidden: true, stayAwake: true });
       const path = join(home, 'ui-preview.png'); writeFileSync(path, preview.toPNG()); return path;
     }
-    if (method === 'openReports') return shell.openPath(join(home, 'reports'));
+    if (method === 'openExport' && savedPath) return shell.openPath(savedPath);
+    if (method === 'testBounds' && uiTest) {
+      window!.setSize(Math.min(720, Math.max(400, Number(params?.width))),Math.min(1400,Math.max(640,Number(params?.height))));
+      return window!.getBounds();
+    }
     if (method === 'openNotices') return shell.openPath(app.isPackaged ? join(process.resourcesPath, 'NOTICE.md') : resolve(__dirname, '..', '..', 'NOTICE.md'));
     if (!allowed.has(method)) throw new Error('UNKNOWN_METHOD');
+    if (!(await boot).ok) throw new Error('NOT_READY');
     if (['configure', 'loginSubscription'].includes(method) && !safeStorage.isEncryptionAvailable()) throw new Error('CREDENTIAL_STORAGE_UNAVAILABLE');
     const value = await request(method, params);
+    if (method === 'appearance') appearance = (value as AppSnapshot).appearance ?? 'system';
+    if (method === 'disconnect') {
+      rmSync(credentialFile,{force:true});
+      rmSync(credentialFile + '.tmp',{force:true});
+      credentialReconnectRequired = false;
+    }
     if (method === 'configure') {
       try {
         const configured = (value as AppSnapshot).model;
@@ -178,8 +270,11 @@ app.whenReady().then(async () => {
     return value;
   });
   await window.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
-  if (!uiTest) window.show();
-  window.webContents.send('sleepclaw:event', { type: 'state', state });
+  if (!uiTest) window?.show();
+  if (!(await boot).ok && window) throw new Error('NOT_READY');
 }).catch(() => { if (!smoke) dialog.showErrorBox('SleepClaw', 'Startup failed. Saved data has not been removed. / 启动失败，已保存的数据没有删除。'); app.exit(1); });
-app.on('window-all-closed', () => { worker?.kill(); app.quit(); });
+app.on('window-all-closed', async () => {
+  try { if (worker) await request('close'); } catch { /* Worker already stopped. */ }
+  finally { worker?.kill(); app.quit(); }
+});
 }

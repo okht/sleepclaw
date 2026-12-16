@@ -1,3 +1,7 @@
+import { NightFlow } from './night-flow';
+import { sleepCompletion, type SleepCompletion } from './agent';
+import type { Appearance } from './shared/night';
+import { launchDecision } from './domain/night';
 import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -12,7 +16,7 @@ import type { AppSnapshot, AppEvent, AppNotice, AppTask, ModelConfig, Language, 
 
 const result = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value) }], details: {} });
 interface SavedWorkflow { episodeId: string; localCollection?: boolean; notice?: AppNotice; revision?: number; questionId?: string }
-interface SavedSettings { language: Language; activeId?: string; model?: Omit<ModelConfig, 'apiKey'>; workflows?: Record<string, SavedWorkflow>; subscriptionDeviceId?: string }
+interface SavedSettings { appearance?: Appearance; languagePreference?: Language | 'system'; language: Language; activeId?: string; model?: Omit<ModelConfig, 'apiKey'>; workflows?: Record<string, SavedWorkflow>; subscriptionDeviceId?: string }
 const MODEL_FAILURES = new Set(['AUTH_FAILED', 'AUTH_REQUIRED', 'QUOTA', 'TIMEOUT', 'TURN_LIMIT', 'MODEL_NOT_FOUND', 'MODEL_REQUIRED', 'REQUEST_FAILED']);
 
 export class SleepApp {
@@ -25,14 +29,50 @@ export class SleepApp {
   private busy = false;
   private aborter?: AbortController;
   private cancelRequested = false;
+  private inFlight?: Promise<void>;
+  private closing?: Promise<void>;
   private task?: AppTask;
   private subscription?: SubscriptionService;
-  constructor(readonly home: string, private emit: (event: AppEvent) => void = () => {}) {
+  private readonly flow: NightFlow;
+  private desktop: boolean;
+  private readonly systemLanguage: Language;
+  constructor(readonly home: string, private emit: (event: AppEvent) => void = () => {},
+    options: { desktop?: boolean; language?: Language; complete?: SleepCompletion } = {}) {
+    this.desktop = !!options.desktop;
+    this.systemLanguage = options.language ?? 'zh';
     mkdirSync(home, { recursive: true });
-    this.store = new SleepStore(home);
+    this.store = new SleepStore(home,this.desktop);
     const file = join(home, 'settings.json');
-    if (existsSync(file)) this.settings = JSON.parse(readFileSync(file, 'utf8'));
-    if (!['zh', 'en'].includes(this.settings.language)) this.settings.language = 'zh';
+    if (existsSync(file)) {
+      try {
+        const settings = JSON.parse(readFileSync(file,'utf8'));
+        if (settings && typeof settings === 'object') this.settings = settings;
+      } catch { renameSync(file,file + '.' + randomUUID() + '.unreadable'); }
+    } else this.settings.languagePreference = 'system';
+    if (this.settings.languagePreference === 'system' || !['zh','en'].includes(this.settings.language)) this.settings.language = this.systemLanguage;
+    this.flow = new NightFlow(this.store,{
+      state:() => this.snapshot(),publish:() => this.publish(),
+      select:id => { this.dropSession(); this.settings.activeId = id; this.save(); },
+      forget:id => {
+        this.removeSessions(id);
+        if (this.settings.workflows) delete this.settings.workflows[id];
+        if (this.settings.activeId === id) delete this.settings.activeId;
+        this.save();
+      },
+      completion:() => options.complete ?? (this.config && (this.config.authMode !== 'chatgpt' || this.subscription?.ready())
+        ? sleepCompletion(this.home,this.config,this.config.authMode === 'chatgpt' ? this.subscription?.runtime : undefined) : undefined),
+      expire:() => { if (this.config?.authMode === 'chatgpt') this.subscription?.expire(); },
+    });
+    if (this.desktop) {
+      const state = this.store.desktopSnapshot(this.settings.activeId,this.settings.language);
+      const launch = launchDecision(state,new Date());
+      if ('id' in launch) {
+        this.settings.activeId = launch.id;
+        const current = state.investigations.find(i=>i.id===launch.id);
+        if (current && (!current.night || current.language!==this.settings.language)) this.store.resumeDesktop(launch.id,this.settings.language);
+      }
+      else if (!state.active) delete this.settings.activeId;
+    }
   }
   private save(): void {
     const file = join(this.home, 'settings.json'); writeFileSync(`${file}.tmp`, JSON.stringify(this.settings, null, 2)); renameSync(`${file}.tmp`, file);
@@ -57,18 +97,18 @@ export class SleepApp {
     return this.sessionInvestigationId === investigation.id && this.sessionEpisodeId === (investigation.sleepEpisodeId ?? investigation.id);
   }
   snapshot(): AppSnapshot {
-    const domain = this.store.snapshot(this.settings.activeId);
+    const domain = this.desktop ? this.store.desktopSnapshot(this.settings.activeId,this.settings.language) : this.store.snapshot(this.settings.activeId);
     const currentSession = domain.active && this.sessionMatches(domain.active) ? this.session : undefined;
     let messages = chatMessages(currentSession, this.settings.language);
-    if (!currentSession && domain.active) {
+    if (!currentSession && domain.active && !domain.active.night) {
       const dir = this.sessionDir(domain.active);
       if (existsSync(dir)) { const manager = openChatSession(join(this.home, 'workspace'), dir); messages = chatMessages({ messages: manager.buildSessionContext().messages, sessionManager: manager }, this.settings.language); }
     }
     const workflow = domain.active ? this.workflow(domain.active) : undefined;
     const notice = workflow?.revision === domain.active?.revision
       && (workflow?.notice?.kind !== 'followup-failed' || workflow.questionId === domain.question?.id) ? workflow?.notice : undefined;
-    return { ...domain, language: this.settings.language, model: this.settings.model, configured: Boolean(this.config && (this.config.authMode !== 'chatgpt' || this.subscription?.ready())), messages, busy: this.busy, task: this.task, subscription: this.subscription?.snapshot(),
-      notice, localCollection: Boolean(workflow?.localCollection) };
+    return this.flow.project({ ...domain, appearance:this.settings.appearance ?? 'system', languagePreference:this.settings.languagePreference ?? this.settings.language, language: this.settings.language, model: this.settings.model, configured: Boolean(this.config && (this.config.authMode !== 'chatgpt' || this.subscription?.ready())), messages, busy: this.busy, task: this.task, subscription: this.subscription?.snapshot(),
+      notice, ...(domain.active?.night ? {} : { localCollection: Boolean(workflow?.localCollection) }) });
   }
   private workflow(investigation: Investigation): SavedWorkflow | undefined {
     const value = this.settings.workflows?.[investigation.id];
@@ -203,19 +243,39 @@ export class SleepApp {
     rmSync(target, { recursive: true, force: true });
   }
   async request(method: string, p: Record<string, unknown> = {}): Promise<AppSnapshot> {
+    if (this.closing) throw new Error('CANCELLED');
     if (method === 'state') return this.snapshot();
     if (method === 'submitSubscriptionCode') { this.subscription?.submit(p.code); return this.snapshot(); }
     if (method === 'openSubscriptionLogin') { this.subscription?.openBrowser(); return this.snapshot(); }
     if (method === 'cancel') { this.cancelRequested = true; this.aborter?.abort(); await this.session?.abort(); return this.snapshot(); }
     if (this.busy) throw new Error('BUSY');
-    const kind = method === 'loginSubscription' ? 'auth' : ['configure', 'configureSubscription'].includes(method) ? 'configure' : method === 'import' ? 'import' : ['send', 'report', 'retryFollowup'].includes(method) || (method === 'answer' && this.config && !p.skip && !this.snapshot().localCollection) ? 'model' : undefined;
+    const nightMethod = this.flow.handles(method);
+    if (nightMethod) this.desktop = true;
+    const kind = method === 'loginSubscription' ? 'auth' : ['configure', 'configureSubscription'].includes(method) ? 'configure' : method === 'import' ? 'import' : ['send','report','retryFollowup','answerNight','askNight','chooseNight','reportCreate','reportRetry','reportRewrite','reportAsk','retrySend','retryQuestion','nightResult'].includes(method) || (method === 'answer' && this.config && !p.skip && !this.snapshot().localCollection) ? 'model' : undefined;
     this.task = kind ? { kind, cancellable: true } : undefined;
-    this.busy = true; this.cancelRequested = false; this.aborter = new AbortController(); this.publish();
+    let finish!: () => void;
+    this.inFlight = new Promise<void>(resolve => { finish = resolve; });
+    this.busy = true; this.cancelRequested = false; this.aborter = new AbortController();
     try {
-      switch (method) {
+      this.publish();
+      if (nightMethod) await this.flow.request(method,p,this.aborter.signal);
+      else switch (method) {
+        case 'appearance': {
+          if (!['light','dark','system'].includes(String(p.appearance))) throw new Error('INVALID_THEME');
+          this.settings.appearance = p.appearance as Appearance;
+          this.save(); break;
+        }
+        case 'disconnect': {
+          this.dropSession();
+          this.config = undefined;
+          delete this.settings.model;
+          this.save(); break;
+        }
         case 'language': {
+          if (p.language === 'system') p = { language:this.systemLanguage, system:true };
           if (p.language !== 'zh' && p.language !== 'en') throw new Error('INVALID_LANGUAGE');
           this.settings.language = p.language;
+          this.settings.languagePreference = p.system ? 'system' : p.language;
           const active = this.snapshot().active; if (active) this.store.setLanguage(active.id, p.language);
           this.save(); break;
         }
@@ -254,7 +314,8 @@ export class SleepApp {
         }
         case 'select': {
           this.store.selectInvestigation(String(p.id)); this.dropSession(); this.settings.activeId = String(p.id); this.save();
-          if (this.snapshot().configured) await this.getSession(); break;
+          if (this.desktop) this.store.resumeDesktop(String(p.id),this.settings.language);
+          else if (!this.desktop && this.snapshot().configured) await this.getSession(); break;
         }
         case 'import': await this.store.importFile(String(p.path), { signal: this.aborter.signal, onProgress: count => this.emit({ type: 'progress', message: this.settings.language === 'zh' ? `已读取 ${count} 条记录` : `Read ${count} records` }) }); break;
         case 'target': {
@@ -342,8 +403,26 @@ export class SleepApp {
       const sanitized = publicError(cancellation ? new Error('IMPORT_CANCELLED') : error, this.settings.language);
       if (this.config?.authMode === 'chatgpt' && sanitized.code === 'AUTH_FAILED') this.subscription?.expire();
       this.emit({ type: 'error', ...sanitized }); throw new Error(sanitized.code);
-    } finally { this.busy = false; this.task = undefined; this.aborter = undefined; this.publish(); }
+    } finally {
+      this.busy = false; this.task = undefined; this.aborter = undefined;
+      this.inFlight = undefined;
+      finish();
+      this.publish();
+    }
     return this.snapshot();
   }
-  async close(): Promise<void> { this.aborter?.abort(); await this.session?.abort(); this.dropSession(); this.store.close(); }
+  close(): Promise<void> {
+    return this.closing ??= this.shutdown();
+  }
+  private async shutdown() {
+    this.cancelRequested = true;
+    this.aborter?.abort();
+    try { await this.session?.abort(); }
+    finally {
+      // Imports own an open transaction until the last onRecord callback returns.
+      await this.inFlight;
+      this.dropSession();
+      try { this.flow.flush(); } finally { this.store.close(); }
+    }
+  }
 }
