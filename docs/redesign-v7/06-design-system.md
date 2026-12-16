@@ -146,10 +146,12 @@
 
 线形图标，24 画布，线宽 1.75，颜色跟着文字（`currentColor`）。文件在 [assets/icons/](assets/icons/)。图标按钮：主操作是黑底圆 44（ibp），其他是无底圆 40（ib），图标 20；底部提示里是 36 的半透明圆，图标 18。每个图标按钮都有 `aria-label` 和 `title`。
 
+设置是带齿的齿轮，浅色是圆加 8 根短线的太阳，两个要一眼分得开（v7.4.1 起；之前的设置图标和太阳几乎一样）。以后加新图标，先和现有的放在一起比一遍，形状不能撞。
+
 | 图标 | 意思 | aria-label（中文 / English） |
 | --- | --- | --- |
 | calendar | 以前 | 以前 / Past nights |
-| settings | 设置 | 设置 / Settings |
+| settings | 设置（六齿齿轮） | 设置 / Settings |
 | chevron-left | 返回 | 上一步 / Back |
 | close | 取消、移除、关闭 | 取消 / Cancel；移除 / Remove |
 | check | 好、用这段、完成、连接 | 好 / OK；用这段 / Use this；连接 / Connect |
