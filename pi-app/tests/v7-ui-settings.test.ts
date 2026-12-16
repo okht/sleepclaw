@@ -1,10 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement as h } from 'react';
+import { Header } from '../src/renderer/App.js';
+import { Icon } from '../src/renderer/components/Icon.js';
 import { Settings } from '../src/renderer/screens/Settings.js';
 import { rendered, screen, snapshot } from './v7-render.js';
 
 for (const l of ['zh', 'en'] as const) {
+  test('settings uses a closed gear and light appearance keeps the sun in ' + l, () => {
+    const props = screen('settings', snapshot({ language: l }));
+    const header = rendered(h(Header, { screen: props, home() {}, settings() {} }));
+    const page = rendered(h(Settings, props));
+    const gear = rendered(h(Icon, { name: 'settings' }));
+    const sun = rendered(h(Icon, { name: 'sun', size: 18 }));
+    assert.match(gear, /<path d="[^"]+[Zz]"/);
+    assert.ok(header.includes(`aria-label="${props.s.app.settings}">${gear}</button>`));
+    assert.ok(page.includes(`aria-label="${props.s.settings.light}">${sun}</button>`));
+  });
+
   test('six settings groups, protected key and alternative providers in ' + l, () => {
     const props = screen('settings', snapshot({ language: l, subscription: { status: 'signed-out', models: [] } }));
     const page = rendered(h(Settings, props));

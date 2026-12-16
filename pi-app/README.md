@@ -1,6 +1,6 @@
 # SleepClaw 桌面版
 
-Windows x64 本地睡眠记录应用。桌面流程依据 [v7.4 交接稿](../docs/redesign-v7/README.md) 实现。v7.4 指交互设计版本，程序版本由 `package.json` 管理。
+Windows x64 本地睡眠记录应用。桌面流程依据 [v7.4.1 交接稿](../docs/redesign-v7/README.md) 实现。v7.4.1 指交互设计版本，程序版本由 `package.json` 管理。
 
 ## 使用
 
