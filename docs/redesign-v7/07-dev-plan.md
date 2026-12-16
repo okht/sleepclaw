@@ -2,6 +2,8 @@
 
 按 7 个里程碑做，每个里程碑一个 PR，做完都能跑、测试都过。M1 到 M4 做完，新界面就能完整用；M5 补齐异常；M6 是睡眠报告；M7 收尾。
 
+`pi-app/` 已经按 v7.4.1 做了一版（PR #3）。v7.5 的三处功能和 v7.6 的视觉规矩是在它上面改，按最后的 M8、M9 做；M1 到 M7 里写的文件名和现在的代码对不上时，以现在的代码为准（比如加上记录在 `screens/Records.tsx`，流程的命令在 `night-flow.ts`）。
+
 ## 开工前
 
 - 只改 `pi-app/`，守 `AGENTS.md`：用 apply_patch 改文件；领域计算确定、有测试；不记录凭据；测试只用合成数据；不提交构建、数据库、用户记录和依赖目录。
@@ -101,7 +103,7 @@
 改哪里：
 
 - `screens/Past.tsx`：标题「以前」，右上报告图标（M6 前先隐藏）和加号；按月分组，一晚一行，所有作息条画在同一条 20:00 – 10:00 时间轴上；没看过的晚上灰字，点了从「是这一晚吗」开始。
-- `screens/Settings.tsx`：一页六组（AI、关于我、记录、外观、语言、关于）。AI 的几种样子对应 `SubscriptionState`：`signed-out` 没连、`signing-in` 登录中（「没有自动跳回？」展开粘贴框，走现有的 `submitSubscriptionCode`）、`signed-in` 已连接、登录失败时显示「没登录上 ChatGPT」；API Key 用现有的 `configure`。
+- `screens/Settings.tsx`：一页六组（AI、关于我、记录、外观、语言、关于；v7.6.1 改成五组，见 M9）。AI 的几种样子对应 `SubscriptionState`：`signed-out` 没连、`signing-in` 登录中（「没有自动跳回？」展开粘贴框，走现有的 `submitSubscriptionCode`）、`signed-in` 已连接、登录失败时显示「没登录上 ChatGPT」；API Key 用现有的 `configure`。
 - 从「✦ 用 AI 再看一遍」进设置时带上那一晚；连好以后返回，自动对那一晚调用 `report`。
 - 外观（跟随系统、浅色、深色）和语言存进 settings；默认跟随系统。
 - 记录：列出导入的文件和日期范围，× 移除（`deleteImport`），加号导入；导入入口还有加上记录页和拖进窗口。
@@ -139,12 +141,51 @@
 
 ## M7 墨夜、English、无障碍、清理
 
-- 墨夜：每页切深色截图，和 [今天（墨夜）](screens/V72-G2-Home-Dark.png)、[这一晚（墨夜）](screens/V72-G1-Night-Dark.png) 的配色一致；报告封面在两种主题下都是深色。
+- 墨夜：每页切深色截图，和 [今天（墨夜）](screens/V76-G2-Home-Dark.png)、[这一晚（墨夜）](screens/V76-G1-Night-Dark.png) 的配色一致；报告封面在两种主题下都是深色。
 - English：strings.json 中英文键完全一样、没有空值（测试）；英文下长文案不溢出 424 宽（截图看一遍）。
 - 无障碍：所有图标按钮有 `aria-label` 和 `title`；底部提示 `role="status"`；菜单 `role="menu"`；图表有读屏描述；Tab 顺序和视觉顺序一致；`prefers-reduced-motion` 时写报告中的条纹不做动画。
 - 清理：删掉旧界面用不到的代码和样式、`ui-model.ts` 里用不到的函数、旧的 i18n 键；更新 `docs/architecture/pi-desktop.md` 的界面部分。
 
-## 设计文档第 1 到 36 条落在哪
+## M8 v7.5：回看一晚、关于我自己加、进度、以前的总览
+
+改哪里：
+
+- `src/renderer/route.ts`：新页 `review { nightId }`。以前里点今天这一晚（今天回答过醒来感觉的那晚）还是进 `night`，点更早的晚上进 `review`（02-flow.md 判断规则 10，08 第 26 条）；∧ ∨ 在 `review` 之间换，∧ 到了今天这一晚就换成 `night`；返回回到 `past`，带上刚看的那一晚，那一行叠 overlay-2。
+- `src/renderer/screens/Night.tsx`：加回看的样子（可以拆成 `Review.tsx`）：顶上返回、日期（t-h3）、Pager（∧ 后一晚、∨ 前一晚，到头的那个 disabled）、更多；一句话和睡眠图照旧；「你说的」放到第一层，用 Evidence 里现有的改答案（`editAnswer`），改了照旧出「信息改了」；「那晚的建议」卡片代替今晚试试，小标签写回访结果（helped、unhelpful、还没回访写「还没试」，文案在 strings.json 的 `review`）；依据展开后只有记录和 ✦ 解读。只有你说的那晚：几点睡几点起空着时显示「—」和加号，加号进自己定时间（`CustomRange`），用这段以后回到 `review`。
+- `src/domain/questions.ts`：`profileFields`（默认 5 项）不变；新增 `profileExtras`：`exercise`、`nap`、`alcohol`、`kids`、`partner`、`commute`、`health`（名字在 strings.json 的 `profile.suggest`）；自己写的名称存成 topic `custom:<名称>`，名称去掉首尾空格，最多 20 个字，不能和已有的重名。
+- `src/domain/index.ts`：`setProfile` 接受默认 5 项、`profileExtras` 和 `custom:` 开头的 topic；内容空着时，默认 5 项存成 null（显示「—」），其他的整条删掉（08 第 25 条）。本地题库只问默认 5 项；交给 AI 的背景里带上全部关于我，自己写的用它的名称。
+- `src/domain/night-library.ts`：新增纯函数 `pastSummary(rows, today)`，算以前的总览（08 第 23 条）；不到 3 晚时返回 `{ milestone: { logged, target: 3 } }`。
+- `src/renderer/screens/Past.tsx`：最上面放总览卡片（n-readout 的平均睡着、变化标签、记了几晚、几条有用；点了和报告图标一样进选几晚，最近 7 晚选好）或「再记 n 晚，就能看出规律」加三段进度；每一晚一行改成两层（左 56 日期，中间 8 高的睡眠条，右 92 感觉和时长），时间刻度写在月份那一行。
+- `src/renderer/components/ui.tsx` 的 `Toolbar`：中间放 `Progress`（四段）；`Today.tsx` 的 Today、Question、Working 和 `Records.tsx` 的 AddRecord、Importing、Confirm、PickSleep、CustomRange 都传当前在第几段、填了多少（02-flow.md 判断规则 9）；Question 在题目上方写「n / 总题数」。
+- `src/renderer/screens/Settings.tsx`：关于我按 06 的「卡片和行的规矩」第 7、9 条：组名右边加号弹出加一项菜单（已经加过的不出现，08 第 24 条），选了在卡片最后多一行写内容，✓ 或回车存，Esc 或点别处不存；每一行点笔原地改。
+- `src/night-flow.ts`、`src/main.ts`：`setProfile` 已在 `allowed` 里，不用加新命令；回看用现有的 `select`、`editAnswer`。
+
+测试：
+
+- `pastSummary`：用 fixtures 的 14 晚，结果等于 `expected.pastSummary`（6 小时 52 分、▲28 分、14 晚、2 条有用）；只有 2 晚时返回 milestone；任何一边不到 3 晚不出变化。
+- 关于我：加 `exercise`、加 `custom:宠物`、重名报错、名称太长报错、删空以后默认项变 null 而自己加的被删掉；本地题库不会问到 `profileExtras` 和 `custom:`。
+- `v7-route.test.ts`：02-flow.md 跳转表里新加的行（以前到回看一晚、∧ ∨、回看到自己定时间再回来、加一项菜单）。
+- 界面：回看一晚的 Pager 有 `aria-label`（后一晚、前一晚），到头 disabled；进度 `role="progressbar"`，`aria-valuetext` 是「第 3 步，共 4 步：问题 1 / 3」；回看页没有今晚试试。
+
+验收：从以前点开 12月12日 能看出是哪一晚、能改醒来感觉、∧ ∨ 能一晚一晚翻；关于我能加运动、自己写宠物、改、删；一晚的流程每一步都看得到进度；截图和 screens/ 里同名的图对得上。
+
+## M9 v7.6：卡片和行的规矩、顶栏按钮
+
+只动样子，不动流程和文案。
+
+- `src/renderer/assets/tokens.css`：换成新的 [assets/tokens.css](assets/tokens.css)。新加的 class：`card`、`rw`（`two`、`ic`、`ed`）、`tt`、`tn`、`ts`、`v`（`you`）、`fi`（`on`）、`chip s`、`pill s`、`seg c`、`ib s`、`ib f`、`tag`、`pager`、`tb`；新加的变量：`--overlay-1/2/3`、`--stroke-soft`、`--stroke-control`、`--track-todo`、`--track-current`（墨夜下换成白色）、圆角和行高。
+- `src/renderer/components/ui.tsx`：新增 `Card`、`Group`（组名、右边的加号、卡片）、`Row`（名字、第二行小字、值、一个操作图标）、`EditRow`（输入框加 ✓）、`Tag`、`Delta`（变化标签）、`Pager`、`Progress`、`TitleButton`；`Chip`、`Pill`、`IconButton` 加 `size="s"`，`IconButton` 加 `faint`，`Segmented` 加 `compact`。原来的 `Section` 只留给报告页。
+- `src/renderer/App.tsx` 的 `Header`：日历和齿轮换成 `TitleButton`（32 × 32，圆角 8，图标 18，当前界面叠 overlay-3）；右边只有最小化和关闭（`window-chrome.ts` 里已经是 `maximizable: false`）。
+- `src/renderer/screens/Settings.tsx`：五组卡片（AI、关于我、记录、通用、关于），见 03-screens.md 的设置几页。ChatGPT 一行的小字写没有连接、在浏览器里完成登录、没登录上（琥珀色）或已连接，右边是登录、×、重试或退出；连好以后多一行模型。
+- `src/renderer/components/Evidence.tsx`、`screens/Night.tsx`：今晚试试、依据、记录、你说的、✦ 解读都是卡片；依据是一行卡片加箭头。
+- `src/renderer/screens/Records.tsx`：选一段睡眠的列表放进一张卡片，当前这段叠 overlay-2、右边勾。
+- `screens/Today.tsx` 的 Question：追问的时间条按 03-screens.md 的追问（连了 AI）改：整晚一条 12 高，问到的那段原色，其余淡掉，两头写入睡和醒来的时间。
+
+测试：改 `tests/v7-tokens.test.ts`，tokens.json 的 `v76.tints` 和 tokens.css 两种主题的变量一致；组件里不写死 `rgba(24,24,27,`（grep 测试）；UI 测试里设置页有五个组名、每个图标按钮有 `aria-label` 和 `title`。
+
+验收：所有页面和 screens/ 里同名的截图对得上（浅色和墨夜各看一遍）。
+
+## 设计文档第 1 到 41 条落在哪
 
 | 条 | 内容 | 里程碑 | 主要文件 |
 | --- | --- | --- | --- |
@@ -184,3 +225,8 @@
 | 34 | 写报告：本地算数，AI 写字 | M6 | sleep-report.ts、agent.ts |
 | 35 | 报告页 | M6 | screens/Report |
 | 36 | 导出 PDF 和 Markdown | M6 | main.ts、ReportPrint.tsx |
+| 37 | 回看一晚：知道在看哪一晚，能改你说的，能翻前后一晚 | M8 | route.ts、screens/Night（或 Review） |
+| 38 | 关于我：默认 5 项加自己加 | M8 | questions.ts、domain/index.ts、screens/Settings |
+| 39 | 一晚的流程有进度，问题页写 1 / 3 | M8 | ui.tsx（Toolbar、Progress） |
+| 40 | 以前的总览和刚开始用的里程碑 | M8 | night-library.ts、screens/Past |
+| 41 | 卡片和行的规矩、顶栏按钮、墨夜下的叠色 | M9 | tokens.css、ui.tsx、App.tsx、Settings、Night、Evidence |

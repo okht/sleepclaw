@@ -1,4 +1,4 @@
-/* SleepClaw v7.4 tokens: 月白 / 墨夜 colors, 浅色交易设计系统 typography. Generated from the design mockups. */
+/* SleepClaw v7.6 tokens: 月白 / 墨夜 colors, 浅色交易设计系统 typography. Generated from the design mockups. */
 /* Fonts: bundle the original HarmonyOS Sans files; see 06-design-system.md. Paths below are placeholders. */
 @font-face { font-family: 'HarmonyOS Sans'; src: url('./fonts/HarmonyOS_Sans_Regular.ttf') format('truetype'); font-weight: 400; font-display: block; unicode-range: U+0020-007E, U+2014, U+2192; }
 @font-face { font-family: 'HarmonyOS Sans'; src: url('./fonts/HarmonyOS_Sans_Medium.ttf') format('truetype'); font-weight: 500; font-display: block; unicode-range: U+0020-007E, U+2014, U+2192; }
@@ -7,6 +7,8 @@
 @font-face { font-family: 'HarmonyOS Sans SC'; src: url('./fonts/HarmonyOS_Sans_SC_Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
 
 :root, [data-theme="light"] {
+  --overlay-1: rgba(24,24,27,.03); --overlay-2: rgba(24,24,27,.05); --overlay-3: rgba(24,24,27,.06);
+  --stroke-soft: rgba(24,24,27,.14); --stroke-control: rgba(24,24,27,.16); --track-todo: rgba(24,24,27,.10); --track-current: rgba(24,24,27,.22);
   --paper: #f6f5f2;
   --surface: #ffffff;
   --sunken: #eeede9;
@@ -35,6 +37,8 @@
   --shadow-pop: 0 24px 60px -28px rgba(24,24,27,0.28), 0 0 0 1px rgba(24,24,27,0.06);
 }
 [data-theme="dark"] {
+  --overlay-1: rgba(255,255,255,.03); --overlay-2: rgba(255,255,255,.05); --overlay-3: rgba(255,255,255,.06);
+  --stroke-soft: rgba(255,255,255,.14); --stroke-control: rgba(255,255,255,.16); --track-todo: rgba(255,255,255,.10); --track-current: rgba(255,255,255,.22);
   --paper: #0f1013;
   --surface: #17181c;
   --sunken: #0b0c0e;
@@ -67,6 +71,8 @@
   --num: var(--sans);
   --cover-bg: linear-gradient(180deg, #1b1f2d 0%, #0f1013 100%);
   --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-full: 999px;
+  --radius-card: 12px; --radius-field: 8px; --radius-menu: 14px; --radius-tag: 4px;
+  --row-height: 48px; --row-height-2: 60px; --row-height-edit: 56px; --group-gap: 24px;
   --titlebar-height: 40px; --content-width: 424px; --content-max: 560px;
 }
 .app { font-family: var(--sans); font-size: 14px; line-height: 21px; font-weight: 400; color: var(--ink); background: var(--paper);
@@ -116,3 +122,45 @@ a{color:var(--ink)}a:hover{color:var(--ink-2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mi{display:flex;align-items:center;justify-content:space-between;width:100%;height:40px;padding:0 12px;border-radius:8px;border:0;background:none;font-size:14px;line-height:21px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}
 .mi:hover{background:var(--sunken);color:var(--ink)}
+
+.chip{border-color:var(--stroke-control)}
+.chip.s{height:32px;min-width:0;padding:0 14px}
+.field{border-color:var(--stroke-control);border-radius:8px}
+.seg{border-color:var(--stroke-control)}
+.seg button{height:32px}
+.card{display:block;background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--overlay-3);overflow:hidden}
+.card .r{position:relative}
+.card .r+.r::before{content:"";position:absolute;left:16px;right:0;top:0;height:1px;background:var(--line)}
+.card .r.hl{background:var(--overlay-2)}
+.card .r.hl::before,.card .r.hl+.r::before{display:none}
+.tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 8px;border-radius:999px;background:var(--sunken);color:var(--ink-2);font-size:12px;line-height:18px;white-space:nowrap}
+.pager{display:inline-flex;align-items:center;height:32px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--stroke-soft);flex:none}
+.pager button{width:36px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--ink-2);cursor:pointer;padding:0}
+.pager button:first-child{border-radius:999px 0 0 999px}
+.pager button:last-child{border-radius:0 999px 999px 0}
+.pager button:hover{background:var(--overlay-3);color:var(--ink)}
+.pager i{width:1px;height:16px;background:var(--stroke-soft)}
+.tb{width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink-2);text-decoration:none}
+.tb:hover,.tb.on{background:var(--overlay-3);color:var(--ink)}
+.ib.s{width:32px;height:32px}
+.ib.f{color:var(--ink-3)}
+.ib.f:hover,.ib.f.on{color:var(--ink)}
+
+.rw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:48px;padding:0 16px}
+.rw.ic{padding-right:8px}
+.rw.two{min-height:60px;padding-top:10px;padding-bottom:10px}
+.rw .tt{display:flex;flex-direction:column;white-space:nowrap}
+.rw .tn{font-size:14px;line-height:21px;color:var(--ink)}
+.rw .ts{font-size:12px;line-height:18px;color:var(--ink-3)}
+.rw .v{justify-self:end;text-align:right;font-size:14px;line-height:21px;color:var(--ink-2);min-width:0;display:flex;justify-content:flex-end}
+.rw .v.you{color:var(--claw)}
+.seg.c{padding:2px}
+.seg.c button{height:28px;min-width:40px;padding:0 12px}
+.pill.s{height:32px;padding:0 16px}
+.edit{background:var(--overlay-1)}
+
+.fi{width:100%;min-width:0;height:40px;border-radius:8px;border:0;background:var(--overlay-2);padding:0 12px;font-size:14px;line-height:21px;color:var(--ink);outline:none}
+.fi::placeholder{color:var(--ink-3)}
+.fi.on{background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
+.rw.ed{min-height:56px;padding:8px 16px;background:var(--overlay-1)}
+.card .r.hl{background:var(--overlay-2)}

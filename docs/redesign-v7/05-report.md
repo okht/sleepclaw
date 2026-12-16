@@ -4,15 +4,15 @@
 
 核心分工：**数字全部由领域层算好（确定、有测试），AI 只挑重点和写字，不算数。** 没连 AI 或 AI 出错时，照样出一份只有数字、图和明细的报告。
 
-页面：[以前](screens/V74-D1-Past.png)、[选几晚](screens/V74-R1-Select.png)、[写报告中](screens/V74-R2-Writing.png)、[报告（几晚）](screens/V74-R3-Report.png)、[报告（一晚）](screens/V74-R4-ReportOne.png)、[没有 AI 结论](screens/V74-R5-ReportLocal.png)、[导出以后](screens/V74-R6-Exported.png)、[导出没存上](screens/V74-R7-SaveFail.png)、[A4 PDF](screens/V74-P1-PDF.png)、[规范板](screens/V74-00-Report.png)。
+页面：[以前](screens/V76-D1-Past.png)、[选几晚](screens/V76-R1-Select.png)、[写报告中](screens/V76-R2-Writing.png)、[报告（几晚）](screens/V76-R3-Report.png)、[报告（一晚）](screens/V76-R4-ReportOne.png)、[没有 AI 结论](screens/V76-R5-ReportLocal.png)、[导出以后](screens/V76-R6-Exported.png)、[导出没存上](screens/V76-R7-SaveFail.png)、[A4 PDF](screens/V74-P1-PDF.png)、[规范板](screens/V74-00-Report.png)。
 
 ## 1. 怎么出
 
-1. 「以前」右上角报告图标 → 选几晚。从「这一晚」菜单点「出报告」进来时，先勾上那一晚。
+1. 「以前」右上角报告图标 → 选几晚；点「以前」最上面的总览也一样（v7.5）。从「这一晚」菜单点「出报告」进来时，先勾上那一晚。
 2. 选几晚：快捷选择「最近 7 晚」（默认）、「最近 30 晚」、「这个月」，也能一晚一晚勾；底部写已选几晚，主按钮「✦ 出报告」。
 3. 连了 AI → 写报告中：领域层先算好数字，再交给 AI；页面上封面的条纹一晚一晚画出来，下面一行「正在看 12月10日 周四晚」，最后「正在写」；× 取消回到选几晚，勾选还在，什么都不存。
 4. 没连 AI → 直接出数字版。
-5. 报告存在「以前」最上面，一份一行：封面缩略图、日期范围、「7 晚，12月14日写」。更多菜单里能删除（6 秒内能撤销，同删除一晚）。
+5. 报告存在「以前」的「报告」一组（总览下面），一份一行：封面缩略图、日期范围、「7 晚，12月14日写」。更多菜单里能删除（6 秒内能撤销，同删除一晚）。
 
 ## 2. 报告里有什么
 
